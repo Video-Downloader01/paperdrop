@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperDrop — Most Repeated Questions & Topic Radar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --emerald: #059669;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #131c31;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --emerald: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .navbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px clamp(18px, 5vw, 56px); background: var(--card); border-bottom: 1px solid var(--border);
+    }
+    .brand { text-decoration: none; color: var(--text); font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 14.5px; font-weight: 500; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 40px 20px 72px; }
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(26px, 4vw, 38px); margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 15.5px; margin-bottom: 24px; }
+
+    .search-bar {
+      display: flex; gap: 10px; margin-bottom: 28px;
+    }
+    .search-bar input {
+      flex: 1; padding: 13px 16px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 15.5px; font-family: inherit;
+    }
+    .search-bar button {
+      padding: 13px 22px; border-radius: 12px; border: none; background: var(--primary);
+      color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 26px; margin-bottom: 22px;
+    }
+    .panel h2 { font-family: 'Space Grotesk', sans-serif; font-size: 21px; margin-bottom: 16px; }
+
+    .topic-row { margin-bottom: 16px; }
+    .topic-top { display: flex; justify-content: space-between; font-size: 14.5px; font-weight: 600; margin-bottom: 6px; }
+    .bar-bg { width: 100%; height: 9px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+    .topic-focus { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    .repeat-card {
+      padding: 16px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg); margin-bottom: 12px;
+    }
+    .repeat-q { font-size: 15px; font-weight: 600; line-height: 1.5; margin-bottom: 10px; }
+    .year-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .year-tag {
+      font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(37, 99, 235, 0.12); color: var(--primary);
+    }
+    .count-tag {
+      font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(5, 150, 105, 0.14); color: var(--emerald);
+    }
+    .cta-btn {
+      display: inline-block; margin-top: 10px; padding: 12px 20px; border-radius: 10px;
+      background: var(--primary); color: #fff; font-weight: 700; text-decoration: none; font-size: 14.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="/" class="brand">PaperDrop</a>
+    <nav class="nav-links">
+      <a href="/">Search</a>
+      <a href="/code.html">Paper Code</a>
+      <a href="/bundle.html">Bundle</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Most Repeated Questions & Topic Radar</h1>
+    <p class="sub">Dekho pichle saalon me kaunse topics sabse zyada aaye aur kaunsa question kis-kis year me repeat hua.</p>
+
+    <form class="search-bar" id="trendForm">
+      <input type="text" id="trendInput" placeholder="e.g. CBSE Class 12 Physics, SSC GD Reasoning, NEET Biology..." required />
+      <button type="submit" id="trendBtn">Analyze Trends</button>
+    </form>
+
+    <div id="statusBox" style="font-size: 15px; color: var(--muted); margin-bottom: 20px;"></div>
+    <div id="results" style="display: none;">
+      <section class="panel" id="tipPanel"></section>
+      <section class="panel" id="topicsPanel"></section>
+      <section class="panel" id="repeatsPanel"></section>
+    </div>
+  </main>
+
+  <script>
+    const savedTheme = localStorage.getItem('pd_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
+    const params = new URLSearchParams(window.location.search);
+    const initQ = (params.get('q') || '').trim();
+    if (initQ) document.getElementById('trendInput').value = initQ;
+
+    function renderTrends(data) {
+      document.getElementById('results').style.display = 'block';
+
+      const tipPanel = document.getElementById('tipPanel');
+      tipPanel.textContent = '';
+      const h2 = document.createElement('h2');
+      h2.textContent = `${data.examTitle} · ${data.yearsAnalyzed || 'PYQ Trend'}`;
+      const p = document.createElement('p');
+      p.style.color = 'var(--muted)';
+      p.style.marginBottom = '12px';
+      p.textContent = data.examTip || '';
+      const cta = document.createElement('a');
+      cta.className = 'cta-btn';
+      cta.href = `/paper.html?q=${encodeURIComponent(data.examTitle + ' 2024 question paper')}`;
+      cta.textContent = `Download ${data.examTitle} Paper PDF →`;
+      tipPanel.appendChild(h2);
+      tipPanel.appendChild(p);
+      tipPanel.appendChild(cta);
+
+      const topicsPanel = document.getElementById('topicsPanel');
+      topicsPanel.textContent = '';
+      const th2 = document.createElement('h2');
+      th2.textContent = 'High-Weightage Topics (Sabse Zyada Aane Wale Chapters)';
+      topicsPanel.appendChild(th2);
+
+      (data.topTopics || []).forEach((t) => {
+        const row = document.createElement('div');
+        row.className = 'topic-row';
+
+        const top = document.createElement('div');
+        top.className = 'topic-top';
+        const left = document.createElement('span');
+        left.textContent = t.topic;
+        const right = document.createElement('span');
+        right.textContent = `${t.weightage || ''} (${t.frequencyPercent || 75}%)`;
+        top.appendChild(left);
+        top.appendChild(right);
+
+        const bg = document.createElement('div');
+        bg.className = 'bar-bg';
+        const fill = document.createElement('div');
+        fill.className = 'bar-fill';
+        fill.style.width = `${Math.min(100, Math.max(15, Number(t.frequencyPercent) || 70))}%`;
+        bg.appendChild(fill);
+
+        const focus = document.createElement('div');
+        focus.className = 'topic-focus';
+        focus.textContent = t.focus || '';
+
+        row.appendChild(top);
+        row.appendChild(bg);
+        row.appendChild(focus);
+        topicsPanel.appendChild(row);
+      });
+
+      const repeatsPanel = document.getElementById('repeatsPanel');
+      repeatsPanel.textContent = '';
+      const rh2 = document.createElement('h2');
+      rh2.textContent = 'Most Repeated Questions (Kab-Kab Aaye)';
+      repeatsPanel.appendChild(rh2);
+
+      (data.mostRepeatedQuestions || []).forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'repeat-card';
+
+        const qText = document.createElement('div');
+        qText.className = 'repeat-q';
+        qText.textContent = `${idx + 1}. ${item.question}`;
+
+        const tags = document.createElement('div');
+        tags.className = 'year-tags';
+
+        const cTag = document.createElement('span');
+        cTag.className = 'count-tag';
+        cTag.textContent = `Repeated: ${item.repeatCount || (item.yearsAsked || []).length + 'x'}`;
+        tags.appendChild(cTag);
+
+        (item.yearsAsked || []).forEach((yr) => {
+          const yTag = document.createElement('span');
+          yTag.className = 'year-tag';
+          yTag.textContent = yr;
+          tags.appendChild(yTag);
+        });
+
+        card.appendChild(qText);
+        card.appendChild(tags);
+        repeatsPanel.appendChild(card);
+      });
+    }
+
+    async function loadTrends(q) {
+      const status = document.getElementById('statusBox');
+      const btn = document.getElementById('trendBtn');
+      document.getElementById('results').style.display = 'none';
+      btn.disabled = true;
+      status.textContent = `Scanning past exam patterns for "${q}"...`;
+
+      try {
+        const resp = await fetch('/api/trends', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ q })
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || 'Could not load trends');
+        status.textContent = '';
+        renderTrends(data);
+      } catch (err) {
+        status.textContent = `Error: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById('trendForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = document.getElementById('trendInput').value.trim();
+      if (q) loadTrends(q);
+    });
+
+    if (initQ) loadTrends(initQ);
+  </script>
+</body>
+</html>

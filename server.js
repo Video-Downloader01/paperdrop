@@ -30,7 +30,7 @@ const GEMINI_MODELS = [
   'gemini-3.6-flash',
   'gemini-3.1-flash-lite',
   'gemini-3.8-flash',
-  'gemini-2.5-flash-lite'
+  'gemini-3-flash-preview'
 ];
 
 const JUNK_WORDS = [
@@ -563,6 +563,15 @@ app.use('/api/upload', uploadLimiter);
 require('./bundleRoutes')(app, { CACHE_DIR, loadMeta, slugify, callGemini, buildCleanPracticePdf, ensurePdfUnderLimit });
 require('./uploadRoutes')(app, { CACHE_DIR, loadMeta, saveMeta, slugify });
 
+require('./smartRoutes')(app, { callGemini, aiLimiter });
+
+require('./mockRoutes')(app, { CACHE_DIR, slugify, aiLimiter, ensurePdfUnderLimit });
+
+require('./telegramBot')(app, { CACHE_DIR });
+
 app.listen(PORT, () => {
   console.log(`PaperDrop Hardened Server running at: http://localhost:${PORT}`);
 });
+
+
+

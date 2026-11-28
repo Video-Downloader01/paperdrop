@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperDrop — Admit Card & Paper Code Decoder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --emerald: #059669;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #131c31;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --emerald: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px clamp(18px, 5vw, 56px);
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      text-decoration: none;
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+    }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 14.5px; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 44px 20px 72px;
+    }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(26px, 4vw, 38px);
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .sub { color: var(--muted); font-size: 15.5px; margin-bottom: 28px; line-height: 1.55; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 22px;
+    }
+    label { display: block; font-size: 13.5px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+    input[type="text"], input[type="file"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      margin-bottom: 16px;
+    }
+    .primary-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .primary-btn:hover { background: var(--primary-hover); }
+    .primary-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .result-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 16px;
+      background: var(--bg);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--emerald);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .sub-title { font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; margin-bottom: 6px; }
+    .step-q { font-size: 14px; font-weight: 600; color: var(--muted); margin: 14px 0 8px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+    }
+    .pill.selected, .pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .action-link {
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .action-link.secondary {
+      background: transparent;
+      border: 1.5px solid var(--emerald);
+      color: var(--emerald);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="/" class="brand">PaperDrop</a>
+    <nav class="nav-links">
+      <a href="/">Search</a>
+      <a href="/bundle.html">Chapter Bundle</a>
+      <a href="/upload.html">Library</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Admit Card & Paper Code Decoder</h1>
+    <p class="sub">Admit card par sirf code likha hai (jaise <strong>CBSE 042</strong> ya <strong>AKTU BCS-301</strong>)? Code likho ya photo upload karo — hum exact subject nikal kar tumse year aur format puch kar direct PDF denge.</p>
+
+    <section class="panel">
+      <form id="decodeForm">
+        <label for="codeInput">Paper Code + Board/University (e.g. CBSE 042, AKTU BCS-301)</label>
+        <input type="text" id="codeInput" placeholder="e.g. CBSE 042" />
+
+        <label for="admitImage">Ya Admit Card ke Subject Code section ki Photo upload karo (Optional — privacy safe, photo save nahi hoti)</label>
+        <input type="file" id="admitImage" accept="image/*" />
+
+        <button type="submit" id="decodeBtn" class="primary-btn">Decode Subject & Find Paper</button>
+      </form>
+      <p id="statusMsg" style="margin-top: 14px; font-size: 14px; color: var(--muted);"></p>
+    </section>
+
+    <section id="resultArea" class="panel" style="display: none;"></section>
+  </main>
+
+  <script>
+    const savedTheme = localStorage.getItem('pd_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
+    const params = new URLSearchParams(window.location.search);
+    const initialCode = (params.get('code') || '').trim();
+    if (initialCode) {
+      document.getElementById('codeInput').value = initialCode;
+    }
+
+    function renderDecoded(data) {
+      const area = document.getElementById('resultArea');
+      area.textContent = '';
+      area.style.display = 'block';
+
+      const heading = document.createElement('h2');
+      heading.style.fontFamily = "'Space Grotesk', sans-serif";
+      heading.style.fontSize = '20px';
+      heading.style.marginBottom = '6px';
+      heading.textContent = data.boardOrUniversity || 'Decoded Subject';
+      area.appendChild(heading);
+
+      if (data.note) {
+        const note = document.createElement('p');
+        note.style.fontSize = '14px';
+        note.style.color = 'var(--muted)';
+        note.textContent = data.note;
+        area.appendChild(note);
+      }
+
+      const subjects = data.detectedSubjects || [];
+      if (subjects.length === 0) {
+        const empty = document.createElement('p');
+        empty.textContent = 'Koi clear paper code detect nahi hua. Board ka naam aur code saath likh kar try karo.';
+        area.appendChild(empty);
+        return;
+      }
+
+      subjects.forEach((subj) => {
+        const card = document.createElement('div');
+        card.className = 'result-card';
+
+        const badge = document.createElement('span');
+        badge.className = 'badge';
+        badge.textContent = `Code: ${subj.code}`;
+
+        const title = document.createElement('div');
+        title.className = 'sub-title';
+        title.textContent = subj.subject;
+
+        const q1 = document.createElement('div');
+        q1.className = 'step-q';
+        q1.textContent = 'Step 1: Kis year ka paper chahiye?';
+
+        const yearRow = document.createElement('div');
+        yearRow.className = 'pill-row';
+
+        let selectedYear = '2024';
+        const pdfLink = document.createElement('a');
+        const trendLink = document.createElement('a');
+
+        function updateLinks() {
+          const base = subj.searchBase || `${data.boardOrUniversity || ''} ${subj.subject}`.trim();
+          pdfLink.href = `/paper.html?q=${encodeURIComponent(`${base} ${selectedYear} question paper`)}`;
+          trendLink.href = `/trends.html?q=${encodeURIComponent(base)}`;
+        }
+
+        ['2025', '2024', '2023', '2022'].forEach((yr) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = yr === selectedYear ? 'pill selected' : 'pill';
+          btn.textContent = yr;
+          btn.addEventListener('click', () => {
+            yearRow.querySelectorAll('.pill').forEach((p) => p.classList.remove('selected'));
+            btn.classList.add('selected');
+            selectedYear = yr;
+            updateLinks();
+          });
+          yearRow.appendChild(btn);
+        });
+
+        const q2 = document.createElement('div');
+        q2.className = 'step-q';
+        q2.textContent = 'Step 2: Kya open karna hai?';
+
+        const actions = document.createElement('div');
+        actions.className = 'action-row';
+
+        pdfLink.className = 'action-link';
+        pdfLink.textContent = 'Get Direct PDF & Practice Mode →';
+
+        trendLink.className = 'action-link secondary';
+        trendLink.textContent = 'See Most Repeated Questions';
+
+        updateLinks();
+        actions.appendChild(pdfLink);
+        actions.appendChild(trendLink);
+
+        card.appendChild(badge);
+        card.appendChild(title);
+        card.appendChild(q1);
+        card.appendChild(yearRow);
+        card.appendChild(q2);
+        card.appendChild(actions);
+        area.appendChild(card);
+      });
+    }
+
+    async function runDecode() {
+      const code = document.getElementById('codeInput').value.trim();
+      const file = document.getElementById('admitImage').files[0];
+      const btn = document.getElementById('decodeBtn');
+      const status = document.getElementById('statusMsg');
+
+      if (!code && !file) {
+        status.textContent = 'Pehle paper code likho ya photo select karo.';
+        return;
+      }
+
+      const formData = new FormData();
+      if (code) formData.append('code', code);
+      if (file) formData.append('admitImage', file);
+
+      btn.disabled = true;
+      status.textContent = 'Decoding subject code...';
+
+      try {
+        const resp = await fetch('/api/decode-code', { method: 'POST', body: formData });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || 'Decode failed');
+        status.textContent = '';
+        renderDecoded(data);
+      } catch (err) {
+        status.textContent = `Error: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById('decodeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runDecode();
+    });
+
+    if (initialCode) runDecode();
+  </script>
+</body>
+</html>
