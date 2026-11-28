@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperDrop — Browse Vault & Upload Missing Paper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --emerald: #059669;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px clamp(20px, 5vw, 56px);
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand { text-decoration: none; color: var(--text); font-size: 21px; font-weight: 800; }
+
+    .nav-links { display: flex; gap: 26px; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 500;
+      padding-bottom: 4px;
+    }
+    .nav-links a.active {
+      color: var(--text);
+      font-weight: 700;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    h1 { font-size: 24px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.02em; }
+    .sub { font-size: 14.5px; color: var(--muted); margin-bottom: 22px; line-height: 1.5; }
+
+    label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], input[type="file"] {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 14.5px;
+      font-family: inherit;
+      margin-bottom: 16px;
+      background: var(--bg);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .submit-btn:hover { background: var(--primary-hover); }
+    .submit-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .msg { margin-top: 14px; font-size: 14px; font-weight: 500; }
+
+    .vault-filter {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 14.5px;
+      margin-bottom: 18px;
+      font-family: inherit;
+    }
+
+    .vault-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .vault-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+    }
+
+    .vault-title { font-size: 15px; font-weight: 700; color: var(--text); }
+    .vault-meta { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+    .open-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .disclaimer {
+      max-width: 1120px;
+      margin: 0 auto 32px;
+      padding: 0 20px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="/" class="brand">PaperDrop</a>
+    <nav class="nav-links">
+      <a href="/">Search</a>
+      <a href="/bundle.html">Chapter Bundle</a>
+      <a href="/upload.html" class="active">Browse & Upload</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h1>Upload Missing Paper</h1>
+      <p class="sub">Apne college, university ya state board ka PDF upload karo — ye turant verify hokar sabhi students ke liye live ho jayega.</p>
+
+      <form id="uploadForm">
+        <label for="examName">Exam / Board / University Name</label>
+        <input type="text" id="examName" maxlength="100" placeholder="e.g. JKBOSE Class 12 ya Jammu University BSc" required />
+
+        <label for="subject">Subject / Paper Name</label>
+        <input type="text" id="subject" maxlength="100" placeholder="e.g. Physics Set A ya Semester 1 Maths" required />
+
+        <label for="year">Exam Year</label>
+        <input type="text" id="year" maxlength="10" value="2025" required />
+
+        <label for="contributor">Your Name (Optional)</label>
+        <input type="text" id="contributor" maxlength="60" placeholder="e.g. Rahul (Jammu)" />
+
+        <label for="paperPdf">Select PDF File (Max 20 MB)</label>
+        <input type="file" id="paperPdf" accept="application/pdf" required />
+
+        <button type="submit" id="uploadBtn" class="submit-btn">Verify & Publish to Vault</button>
+      </form>
+      <div id="uploadMsg" class="msg"></div>
+    </section>
+
+    <section class="panel">
+      <h1>Browse PaperDrop Vault</h1>
+      <p class="sub">Ye saare verified papers vault me ready hain — 0.05 second me open aur download honge.</p>
+
+      <input type="text" id="filterInput" class="vault-filter" placeholder="Filter vault papers (e.g. SSC, CBSE, Physics)..." />
+      <div id="vaultList" class="vault-list">Loading vault...</div>
+    </section>
+  </main>
+
+  <footer class="disclaimer">
+    Disclaimer: PaperDrop indexes publicly available official exam archives and student-contributed study papers strictly for educational practice. For copyright removal requests, contact the site administrator.
+  </footer>
+
+  <script>
+    let vaultPapers = [];
+
+    function renderVault(filter = '') {
+      const list = document.getElementById('vaultList');
+      list.textContent = '';
+
+      const f = filter.trim().toLowerCase();
+      const shown = vaultPapers.filter((p) =>
+        `${p.title} ${p.exam} ${p.year} ${p.sourceName}`.toLowerCase().includes(f)
+      );
+
+      if (shown.length === 0) {
+        const empty = document.createElement('p');
+        empty.style.color = '#475569';
+        empty.style.fontSize = '14px';
+        empty.textContent = 'Koi paper match nahi hua. Left form se upload karo ya Home par search karo!';
+        list.appendChild(empty);
+        return;
+      }
+
+      shown.forEach((p) => {
+        const card = document.createElement('div');
+        card.className = 'vault-card';
+
+        const info = document.createElement('div');
+        const title = document.createElement('div');
+        title.className = 'vault-title';
+        title.textContent = p.title;
+
+        const meta = document.createElement('div');
+        meta.className = 'vault-meta';
+        meta.textContent = `${p.year} · ${p.sourceName} · ${p.sizeMB} MB${p.pageCount ? ' · ' + p.pageCount + ' pages' : ''}`;
+
+        info.appendChild(title);
+        info.appendChild(meta);
+
+        const link = document.createElement('a');
+        link.className = 'open-btn';
+        link.href = `/paper.html?q=${encodeURIComponent(p.exam || p.title)}`;
+        link.textContent = 'Open PDF';
+
+        card.appendChild(info);
+        card.appendChild(link);
+        list.appendChild(card);
+      });
+    }
+
+    async function loadVault() {
+      const resp = await fetch('/api/papers');
+      const data = await resp.json();
+      vaultPapers = data.papers || [];
+      renderVault();
+    }
+
+    document.getElementById('filterInput').addEventListener('input', (e) => {
+      renderVault(e.target.value);
+    });
+
+    document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('uploadBtn');
+      const msg = document.getElementById('uploadMsg');
+      const fileInput = document.getElementById('paperPdf');
+
+      if (!fileInput.files[0]) return;
+
+      const formData = new FormData();
+      formData.append('examName', document.getElementById('examName').value);
+      formData.append('subject', document.getElementById('subject').value);
+      formData.append('year', document.getElementById('year').value);
+      formData.append('contributor', document.getElementById('contributor').value);
+      formData.append('paperPdf', fileInput.files[0]);
+
+      btn.disabled = true;
+      msg.style.color = '#2563eb';
+      msg.textContent = 'Verifying PDF & stamping clean footer...';
+
+      try {
+        const resp = await fetch('/api/upload', { method: 'POST', body: formData });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || 'Upload failed');
+
+        msg.style.color = '#059669';
+        msg.textContent = 'Published! ';
+        const openLink = document.createElement('a');
+        openLink.href = data.paperUrl;
+        openLink.style.color = '#059669';
+        openLink.style.fontWeight = '700';
+        openLink.textContent = `Open ${data.title}`;
+        msg.appendChild(openLink);
+
+        document.getElementById('uploadForm').reset();
+        await loadVault();
+      } catch (err) {
+        msg.style.color = '#dc2626';
+        msg.textContent = `Error: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    loadVault();
+  </script>
+</body>
+</html>

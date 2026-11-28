@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperDrop — Any Exam Paper. Instant PDF.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --emerald: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px clamp(20px, 5vw, 56px);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .bot-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .bot-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #eff6ff;
+    }
+
+    /* Main Hero */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 20px 56px;
+      text-align: center;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .hero .subtitle {
+      font-size: clamp(16px, 2vw, 20px);
+      color: var(--muted);
+      margin-bottom: 36px;
+      font-weight: 400;
+    }
+
+    /* Search Box */
+    .search-form {
+      width: 100%;
+      max-width: 660px;
+      display: flex;
+      align-items: center;
+      background: var(--bg);
+      border: 2px solid var(--primary);
+      border-radius: 999px;
+      padding: 6px 6px 6px 20px;
+      box-shadow: 0 8px 30px rgba(37, 99, 235, 0.12);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .search-form:focus-within {
+      box-shadow: 0 10px 36px rgba(37, 99, 235, 0.22);
+    }
+
+    .search-icon {
+      color: #64748b;
+      flex-shrink: 0;
+      margin-right: 12px;
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 17px;
+      font-family: inherit;
+      color: var(--text);
+      background: transparent;
+      min-width: 0;
+    }
+
+    .search-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .search-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .search-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .search-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Quick Pick Chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 22px;
+      max-width: 660px;
+    }
+
+    .chip {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .status-msg {
+      margin-top: 20px;
+      font-size: 14.5px;
+      color: var(--primary);
+      font-weight: 500;
+      min-height: 22px;
+    }
+
+    /* Bottom Feature Strip */
+    .features {
+      width: 100%;
+      max-width: 920px;
+      margin: 68px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      text-align: left;
+    }
+
+    .feature-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .feature-head h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .feature p {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .features {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-top: 48px;
+      }
+      .search-btn {
+        padding: 12px 20px;
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="/" class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M7 3.5h9.5L22 9v15.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 6 24.5V5A1.5 1.5 0 0 1 7.5 3.5Z" stroke="#2563EB" stroke-width="2" fill="#EFF6FF"/>
+        <path d="M16 3.5V9h5.5" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 12.5c0 0-3.5 3.8-3.5 6a3.5 3.5 0 0 0 7 0c0-2.2-3.5-6-3.5-6Z" fill="#2563EB"/>
+      </svg>
+      <span>PaperDrop</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="/upload.html">Browse Exams</a>
+      <a href="/bundle.html">Chapter Bundle</a>
+      <a href="/upload.html">Upload Paper</a>
+    </nav>
+
+    <a href="#telegram" class="bot-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m22 2-7 20-4-9-9-4Z"/>
+        <path d="M22 2 11 13"/>
+      </svg>
+      <span>Telegram Bot</span>
+    </a>
+  </header>
+
+  <main class="hero">
+    <h1>Any Exam Paper. Instant PDF.</h1>
+    <p class="subtitle">No login. No ads. Verified official papers in one click.</p>
+
+    <form class="search-form" id="searchForm">
+      <svg class="search-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="m21 21-4.3-4.3"/>
+      </svg>
+      <input
+        type="text"
+        id="queryInput"
+        class="search-input"
+        placeholder="CBSE Class 12 Physics 2024"
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="search-btn">Get PDF</button>
+    </form>
+
+    <div class="chips">
+      <button type="button" class="chip" data-query="CBSE Class 12 Physics 2024">CBSE 12th</button>
+      <button type="button" class="chip" data-query="JEE Main 2024 Question Paper">JEE Main</button>
+      <button type="button" class="chip" data-query="NEET UG 2024 Question Paper">NEET UG</button>
+      <button type="button" class="chip" data-query="JKBOSE Class 12 Physics 2024">JKBOSE</button>
+      <button type="button" class="chip" data-query="Jammu University BSc Semester 1 Physics">University PYQs</button>
+    </div>
+
+    <div class="status-msg" id="statusMsg"></div>
+
+    <section class="features">
+      <div class="feature">
+        <div class="feature-head">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="#10B981"/>
+            <path d="m8.5 12.2 2.3 2.3 4.7-4.8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>Verified Official PDFs</h3>
+        </div>
+        <p>100% official, uncut question papers fetched from verified public archives.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-head">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15.5 7.5 19 4m-3.5 3.5a4.5 4.5 0 1 1-6.36 6.36L5 18v3h3l1.5-1.5" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>Zero Login Friction</h3>
+        </div>
+        <p>No signup, no OTP, no coaching calls. Type the exam and download instantly.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-head">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 7a2 2 0 0 1 2-2h4.6a2 2 0 0 1 1.4.6l1.4 1.4H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" fill="#10B981"/>
+          </svg>
+          <h3>Custom Chapter Bundles</h3>
+        </div>
+        <p>Combine multiple years or chapters into one clean, printable PDF.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('searchForm');
+    const input = document.getElementById('queryInput');
+
+    document.querySelectorAll('.chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        input.value = chip.dataset.query;
+        input.focus();
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = input.value.trim();
+      if (!q) return;
+      window.location.href = `/paper.html?q=${encodeURIComponent(q)}`;
+    });
+  </script>
+</body>
+</html>
+

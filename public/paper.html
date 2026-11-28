@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperDrop — Smart Student PDF Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --emerald: #059669;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px clamp(16px, 4vw, 40px);
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .top-search {
+      flex: 1;
+      max-width: 520px;
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 8px 6px 14px;
+      background: var(--bg);
+    }
+
+    .top-search input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 14.5px;
+      font-family: inherit;
+    }
+
+    .top-search button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+      padding: 24px clamp(16px, 4vw, 40px);
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .pdf-panel, .action-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .pdf-panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 78vh;
+    }
+
+    .mode-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .mode-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .pdf-frame {
+      width: 100%;
+      flex: 1;
+      border: none;
+      min-height: 70vh;
+      background: #eef2f6;
+    }
+
+    .pdf-footer {
+      padding: 10px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .action-panel {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      height: fit-content;
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+    }
+
+    .paper-title {
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .paper-meta { font-size: 14px; color: var(--muted); }
+
+    .primary-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .primary-btn:hover { background: var(--primary-hover); }
+
+    .clean-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1.5px solid #10b981;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .clean-btn:hover { background: #d1fae5; }
+    .clean-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .secondary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sec-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .sec-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .analysis-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: var(--bg);
+    }
+
+    .analysis-box h3 { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+    .analysis-box p { font-size: 14px; color: var(--muted); line-height: 1.55; margin-bottom: 8px; }
+    .topic-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: var(--text); }
+
+    .state-box {
+      max-width: 560px;
+      margin: 80px auto;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 28px;
+    }
+
+    .state-box h2 { font-size: 22px; margin-bottom: 10px; }
+    .state-box p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+      .pdf-panel { min-height: 55vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="/" class="brand">PaperDrop</a>
+    <form class="top-search" id="topSearchForm">
+      <input type="text" id="topQuery" placeholder="Search another exam paper..." required />
+      <button type="submit">Go</button>
+    </form>
+  </header>
+
+  <div id="loadingBox" class="state-box">
+    <h2>Fetching AI-Verified Question Paper...</h2>
+    <p>Filtering out result/notice PDFs and preparing your clean preview.</p>
+  </div>
+
+  <div id="errorBox" class="state-box" style="display: none;">
+    <h2>Paper Nahi Mila</h2>
+    <p id="errorText"></p>
+    <p style="margin-top: 16px;"><a href="/">Wapas Home par jao</a></p>
+  </div>
+
+  <main id="workspace" class="workspace" style="display: none;">
+    <section class="pdf-panel">
+      <div class="mode-bar">
+        <button id="origModeBtn" class="mode-btn active" type="button">Original Official PDF</button>
+        <button id="cleanModeBtn" class="mode-btn" type="button" style="display: none;">Clean Practice PDF (No Answers)</button>
+      </div>
+      <iframe id="pdfFrame" class="pdf-frame" title="PDF Preview"></iframe>
+      <div class="pdf-footer" id="pdfFooter">Official Source | Via PaperDrop</div>
+    </section>
+
+    <aside class="action-panel">
+      <div class="verified-badge" id="verifiedBadge">Verified Official PDF</div>
+      <h1 class="paper-title" id="paperTitle">Loading...</h1>
+      <p class="paper-meta" id="paperMeta"></p>
+
+      <a id="downloadBtn" class="primary-btn" href="#">Download Original PDF</a>
+
+      <button id="generateCleanBtn" class="clean-btn" type="button">
+        Make Clean Practice PDF (Hide Answers + Separate Key)
+      </button>
+
+      <div class="secondary-row">
+        <a id="sourceLink" class="sec-btn" href="#" target="_blank" rel="noopener noreferrer">View Source URL</a>
+        <button id="analyzeBtn" class="sec-btn" type="button">AI Exam Analysis</button>
+      </div>
+
+      <div class="analysis-box" id="analysisBox">
+        <h3>Student Smart Insights</h3>
+        <p id="analysisStatus">
+          Response sheet me answers dikh rahe hain? Upar green button dabao — AI 10 sec me spoiler-free Clean Practice PDF bana dega!
+        </p>
+        <ul class="topic-list" id="topicList"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const q = (params.get('q') || '').trim();
+    const topQuery = document.getElementById('topQuery');
+    topQuery.value = q;
+
+    let currentPaper = null;
+
+    document.getElementById('topSearchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nextQ = topQuery.value.trim();
+      if (nextQ) window.location.href = `/paper.html?q=${encodeURIComponent(nextQ)}`;
+    });
+
+    function switchMode(mode) {
+      if (!currentPaper) return;
+      const frame = document.getElementById('pdfFrame');
+      const dl = document.getElementById('downloadBtn');
+      const origBtn = document.getElementById('origModeBtn');
+      const cleanBtn = document.getElementById('cleanModeBtn');
+
+      if (mode === 'clean' && currentPaper.cleanPreviewUrl) {
+        frame.src = currentPaper.cleanPreviewUrl;
+        dl.href = currentPaper.cleanDownloadUrl;
+        dl.textContent = 'Download Clean Practice PDF (No Answers)';
+        cleanBtn.classList.add('active');
+        origBtn.classList.remove('active');
+      } else {
+        frame.src = currentPaper.previewUrl;
+        dl.href = currentPaper.downloadUrl;
+        dl.textContent = `Download Original PDF (${currentPaper.sizeMB} MB)`;
+        origBtn.classList.add('active');
+        cleanBtn.classList.remove('active');
+      }
+    }
+
+    document.getElementById('origModeBtn').addEventListener('click', () => switchMode('orig'));
+    document.getElementById('cleanModeBtn').addEventListener('click', () => switchMode('clean'));
+
+    document.getElementById('generateCleanBtn').addEventListener('click', async () => {
+      if (!currentPaper) return;
+      const btn = document.getElementById('generateCleanBtn');
+      btn.disabled = true;
+      btn.textContent = 'AI Clean Practice PDF bana raha hai (10–20 sec)...';
+
+      try {
+        const resp = await fetch(`/api/clean-pdf/${currentPaper.slug}`, { method: 'POST' });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || 'Clean PDF generation failed');
+
+        currentPaper.cleanPreviewUrl = data.cleanPreviewUrl;
+        currentPaper.cleanDownloadUrl = data.cleanDownloadUrl;
+
+        document.getElementById('cleanModeBtn').style.display = 'inline-block';
+        btn.textContent = `Clean Practice PDF Ready (${data.sizeMB} MB) — Click to View`;
+        btn.disabled = false;
+        switchMode('clean');
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Retry Clean Practice PDF';
+        document.getElementById('analysisStatus').textContent = `Error: ${err.message}`;
+      }
+    });
+
+    document.getElementById('analyzeBtn').addEventListener('click', async () => {
+      if (!currentPaper) return;
+      const status = document.getElementById('analysisStatus');
+      const list = document.getElementById('topicList');
+      status.textContent = 'Gemini is reading this PDF for difficulty & top topics...';
+      list.innerHTML = '';
+
+      try {
+        const resp = await fetch(`/api/analyze/${currentPaper.slug}`, { method: 'POST' });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || 'Analysis failed');
+
+        status.innerHTML = `<strong>Type:</strong> ${data.paperType}  |  <strong>Difficulty:</strong> ${data.difficulty}<br/><br/>${data.studentTip}`;
+        (data.topTopics || []).forEach((t) => {
+          const li = document.createElement('li');
+          li.textContent = `• ${t}`;
+          list.appendChild(li);
+        });
+      } catch (err) {
+        status.textContent = `Analysis error: ${err.message}`;
+      }
+    });
+
+    async function loadPaper() {
+      if (!q) {
+        window.location.href = '/';
+        return;
+      }
+
+      try {
+        const resp = await fetch(`/api/fetch-paper?q=${encodeURIComponent(q)}`);
+        const data = await resp.json();
+        document.getElementById('loadingBox').style.display = 'none';
+
+        if (!resp.ok) {
+          document.getElementById('errorText').textContent = data.error || 'Could not load PDF.';
+          document.getElementById('errorBox').style.display = 'block';
+          return;
+        }
+
+        currentPaper = data;
+        document.getElementById('verifiedBadge').textContent = `Verified PDF · ${data.year} · ${data.cacheStatus}`;
+        document.getElementById('paperTitle').textContent = data.title;
+        document.getElementById('paperMeta').textContent = `Source: ${data.sourceName} · ${data.sizeMB} MB${data.pageCount ? ' · ' + data.pageCount + ' pages' : ''}`;
+        document.getElementById('pdfFooter').textContent = `Official Source: ${data.sourceName} | Via PaperDrop`;
+        document.getElementById('sourceLink').href = data.url;
+
+        if (data.hasCleanPdf) {
+          document.getElementById('cleanModeBtn').style.display = 'inline-block';
+        }
+
+        switchMode('orig');
+        document.getElementById('workspace').style.display = 'grid';
+      } catch {
+        document.getElementById('loadingBox').style.display = 'none';
+        document.getElementById('errorText').textContent = 'Server se connect nahi ho paya. Check karo `node server.js` chal raha hai.';
+        document.getElementById('errorBox').style.display = 'block';
+      }
+    }
+
+    loadPaper();
+  </script>
+</body>
+</html>

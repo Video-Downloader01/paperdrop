@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperDrop — Custom Chapter & Multi-Year PYQ Bundle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --emerald: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px clamp(20px, 5vw, 56px);
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 500;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a.active {
+      color: var(--text);
+      font-weight: 700;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 44px 20px 72px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 15px;
+      font-family: inherit;
+      margin-bottom: 18px;
+      outline: none;
+    }
+
+    .text-input:focus { border-color: var(--primary); }
+
+    .paper-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .paper-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .paper-item:hover {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .paper-item input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+    }
+
+    .paper-item-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .paper-item-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .summary-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      text-align: center;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .stat-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-lbl {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .gen-btn {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .gen-btn:hover { background: var(--primary-hover); }
+    .gen-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .result-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1px solid #10b981;
+      display: none;
+    }
+
+    .result-box a {
+      display: inline-block;
+      margin-top: 10px;
+      margin-right: 12px;
+      font-weight: 700;
+      color: #065f46;
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="/" class="brand">PaperDrop</a>
+    <nav class="nav-links">
+      <a href="/">Search Papers</a>
+      <a href="/bundle.html" class="active">Chapter Bundle</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="header">
+      <h1>Build a Custom PYQ PDF Bundle</h1>
+      <p>Select papers to merge together — ya specific chapters likh kar AI se topic-wise practice PDF banwao.</p>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <label class="field-label" for="bundleTitle">Bundle Title</label>
+        <input id="bundleTitle" class="text-input" type="text" value="My Custom PYQ Practice Pack" />
+
+        <label class="field-label" for="topicsInput">Specific Chapters / Topics (Optional — khali chhodo to saare selected papers merge honge)</label>
+        <input id="topicsInput" class="text-input" type="text" placeholder="e.g. Percentage, Ratio, Coding-Decoding (ya khali chhodo)" />
+
+        <div class="field-label">Select Papers from Your Disk D Vault</div>
+        <div id="paperList" class="paper-list">Loading cached papers...</div>
+      </section>
+
+      <aside class="panel">
+        <div class="summary-title">
+          <span>Your Custom Bundle</span>
+          <span class="dot"></span>
+        </div>
+
+        <div class="stats">
+          <div>
+            <div class="stat-num" id="selCount">0</div>
+            <div class="stat-lbl">Papers</div>
+          </div>
+          <div>
+            <div class="stat-num" id="selPages">0</div>
+            <div class="stat-lbl">Est. Pages</div>
+          </div>
+          <div>
+            <div class="stat-num" id="selMode">Merge</div>
+            <div class="stat-lbl">Mode</div>
+          </div>
+        </div>
+
+        <button id="generateBtn" class="gen-btn" type="button">Generate & Download PDF</button>
+        <p id="statusText" style="font-size: 13.5px; color: var(--muted); margin-top: 14px; text-align: center;"></p>
+
+        <div id="resultBox" class="result-box">
+          <div id="resultInfo" style="font-size: 14px; font-weight: 600; color: #065f46;"></div>
+          <a id="previewLink" href="#" target="_blank">Preview Bundle PDF</a>
+          <a id="downloadLink" href="#">Download PDF</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    let allPapers = [];
+
+    function updateSummary() {
+      const checked = [...document.querySelectorAll('.paper-chk:checked')];
+      const slugs = checked.map((c) => c.value);
+      const totalPages = allPapers
+        .filter((p) => slugs.includes(p.slug))
+        .reduce((sum, p) => sum + (Number(p.pageCount) || 10), 0);
+
+      const hasTopics = document.getElementById('topicsInput').value.trim().length > 0;
+      document.getElementById('selCount').textContent = slugs.length;
+      document.getElementById('selPages').textContent = hasTopics ? 'AI' : totalPages;
+      document.getElementById('selMode').textContent = hasTopics ? 'Topic AI' : 'Merge';
+    }
+
+    document.getElementById('topicsInput').addEventListener('input', updateSummary);
+
+    async function loadPapers() {
+      const container = document.getElementById('paperList');
+      try {
+        const resp = await fetch('/api/papers');
+        const data = await resp.json();
+        allPapers = data.papers || [];
+
+        if (allPapers.length === 0) {
+          container.innerHTML = '<p style="color:#475569;font-size:14px;">Abhi vault khali hai. Pehle <a href="/">Home Page</a> par 1–2 papers search karo, phir wo yahan automatic dikhenge!</p>';
+          return;
+        }
+
+        container.innerHTML = '';
+        allPapers.forEach((p) => {
+          const label = document.createElement('label');
+          label.className = 'paper-item';
+          label.innerHTML = `
+            <input type="checkbox" class="paper-chk" value="${p.slug}" />
+            <div>
+              <div class="paper-item-title">${p.title}</div>
+              <div class="paper-item-meta">${p.year} · ${p.sourceName} · ${p.sizeMB} MB${p.pageCount ? ' · ' + p.pageCount + ' pages' : ''}</div>
+            </div>
+          `;
+          container.appendChild(label);
+        });
+
+        document.querySelectorAll('.paper-chk').forEach((chk) => {
+          chk.addEventListener('change', updateSummary);
+        });
+      } catch {
+        container.textContent = 'Vault load nahi ho paya.';
+      }
+    }
+
+    document.getElementById('generateBtn').addEventListener('click', async () => {
+      const slugs = [...document.querySelectorAll('.paper-chk:checked')].map((c) => c.value);
+      const topics = document.getElementById('topicsInput').value.trim();
+      const bundleTitle = document.getElementById('bundleTitle').value.trim() || 'PaperDrop Custom Bundle';
+      const btn = document.getElementById('generateBtn');
+      const status = document.getElementById('statusText');
+      const resultBox = document.getElementById('resultBox');
+
+      if (slugs.length === 0) {
+        status.textContent = 'Pehle kam se kam 1 paper tick karo.';
+        return;
+      }
+
+      btn.disabled = true;
+      resultBox.style.display = 'none';
+      status.textContent = topics
+        ? 'Gemini selected chapters ke questions nikal kar custom PDF bana raha hai...'
+        : 'Selected PDFs ko merge karke single bundle bana rahe hain...';
+
+      try {
+        const resp = await fetch('/api/bundle', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ slugs, topics, bundleTitle })
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || 'Bundle failed');
+
+        document.getElementById('resultInfo').textContent = `${data.mode} Ready · ${data.pageCount} Pages · ${data.sizeMB} MB`;
+        document.getElementById('previewLink').href = data.previewUrl;
+        document.getElementById('downloadLink').href = data.downloadUrl;
+        resultBox.style.display = 'block';
+        status.textContent = '';
+      } catch (err) {
+        status.textContent = `Error: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    loadPapers();
+  </script>
+</body>
+</html>
