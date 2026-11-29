@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -158,6 +158,7 @@
       .cols, .m-grid { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="/nextgen.css" />
 </head>
 <body>
 
@@ -242,7 +243,7 @@
       localStorage.setItem('pd_theme', t);
       document.getElementById('themeToggle').textContent = t === 'dark' ? '☀️' : '🌙';
     }
-    applyTheme(localStorage.getItem('pd_theme') || 'light');
+    applyTheme(localStorage.getItem('pd_theme') || 'dark');
     document.getElementById('themeToggle').addEventListener('click', () => {
       applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });

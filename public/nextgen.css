@@ -1,0 +1,244 @@
+/* ==========================================================================
+   PaperDrop Next-Gen Design System — Obsidian Midnight Glass + Aurora Glow
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --bg: #070b14;
+  --bg-soft: rgba(15, 23, 42, 0.72);
+  --card: rgba(15, 23, 42, 0.68);
+  --border: rgba(148, 163, 184, 0.16);
+  --border-glow: rgba(56, 189, 248, 0.45);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --primary-soft: rgba(59, 130, 246, 0.16);
+  --blue: #38bdf8;
+  --emerald: #10b981;
+  --green: #10b981;
+  --purple: #8b5cf6;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --header-bg: rgba(7, 11, 20, 0.88);
+  --tab-strip: rgba(15, 23, 42, 0.85);
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="light"] {
+  --bg: #f4f7fb;
+  --bg-soft: #eef2f8;
+  --card: rgba(255, 255, 255, 0.92);
+  --border: #d8e1ee;
+  --border-glow: rgba(37, 99, 235, 0.4);
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: rgba(37, 99, 235, 0.1);
+  --blue: #2563eb;
+  --emerald: #059669;
+  --green: #059669;
+  --purple: #7c3aed;
+  --amber: #d97706;
+  --red: #dc2626;
+  --header-bg: #0f2557;
+  --tab-strip: #e2e8f0;
+  --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+}
+
+/* Subtle Obsidian Mesh Aurora & Architectural Grid Background */
+body {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+  position: relative;
+  overflow-x: hidden;
+}
+
+[data-theme="dark"] body::before,
+:root:not([data-theme="light"]) body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% -8%, rgba(99, 102, 241, 0.22) 0%, rgba(6, 182, 212, 0.12) 28%, transparent 62%),
+    radial-gradient(circle at 85% 22%, rgba(16, 185, 129, 0.09) 0%, transparent 40%),
+    linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+/* Frosted Glass Sticky Navbar */
+.navbar,
+.topbar,
+.lobby-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(9, 14, 26, 0.76) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border) !important;
+}
+
+[data-theme="light"] .navbar,
+[data-theme="light"] .topbar,
+[data-theme="light"] .lobby-nav {
+  background: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Luminous Hero Headline Accent */
+.hero h1 {
+  background: linear-gradient(180deg, #ffffff 30%, #93c5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+[data-theme="light"] .hero h1 {
+  background: linear-gradient(135deg, #0f172a 20%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+/* Luminous Command Search Bar */
+.search-form,
+.live-search-form {
+  background: var(--card) !important;
+  backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(56, 189, 248, 0.35) !important;
+  box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.12), 0 18px 45px rgba(2, 6, 23, 0.45) !important;
+}
+
+.search-form:focus-within,
+.live-search-form:focus-within {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.22), 0 18px 45px rgba(2, 6, 23, 0.5) !important;
+}
+
+/* Frosted Bento Glass Cards */
+.panel,
+.q-card,
+.cd-card,
+.col-box,
+.preset-card,
+.custom-panel,
+.studio-panel,
+.pdf-panel,
+.hero-score,
+.sec-bars-card,
+.sol-wrap,
+.plan,
+.state-box,
+.modal-card,
+.modal-box,
+.unlock-box {
+  background: var(--card) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.q-card:hover,
+.cd-card:hover,
+.preset-card:hover,
+.alert-card:hover {
+  border-color: var(--border-glow) !important;
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.14), var(--shadow);
+}
+
+/* Electric Gradient Primary Buttons */
+.go-btn,
+.primary-btn,
+.start-btn,
+.gen-btn,
+.submit-btn,
+.submit-final-btn,
+.live-search-form button,
+.plan.pro .btn.primary {
+  background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%) !important;
+  border: none !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+  transition: transform 0.14s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.go-btn:hover,
+.primary-btn:hover,
+.start-btn:hover,
+.gen-btn:hover,
+.submit-btn:hover,
+.submit-final-btn:hover,
+.live-search-form button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(6, 182, 212, 0.38);
+}
+
+/* Glowing Clean Practice Button */
+.clean-btn {
+  background: rgba(16, 185, 129, 0.14) !important;
+  border: 1.5px solid #10b981 !important;
+  color: #34d399 !important;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.16);
+}
+[data-theme="light"] .clean-btn { color: #059669 !important; }
+
+/* Sleek Top-Glow Columns on Live Alerts */
+.head-forms {
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.92), rgba(6, 182, 212, 0.85)) !important;
+}
+.head-admit {
+  background: linear-gradient(90deg, rgba(124, 58, 237, 0.92), rgba(99, 102, 241, 0.85)) !important;
+}
+.head-results {
+  background: linear-gradient(90deg, rgba(5, 150, 105, 0.92), rgba(16, 185, 129, 0.85)) !important;
+}
+
+/* Neon Gradient Progress Bars (CBT Scorecard & Topic Radar) */
+.bar-fill {
+  background: linear-gradient(90deg, #3b82f6 0%, #06b6d4 55%, #10b981 100%) !important;
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.45);
+}
+
+/* Glowing Interactive Flip Flashcard */
+.flashcard {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.95)) !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.45) !important;
+  box-shadow: 0 0 26px rgba(59, 130, 246, 0.18);
+}
+[data-theme="light"] .flashcard {
+  background: linear-gradient(145deg, #ffffff, #eff6ff) !important;
+}
+
+/* Live Countdown Strip Pills */
+.countdown-strip {
+  background: rgba(15, 23, 42, 0.55) !important;
+  backdrop-filter: blur(12px);
+}
+[data-theme="light"] .countdown-strip {
+  background: rgba(238, 242, 248, 0.85) !important;
+}
+.cd-pill {
+  background: var(--card) !important;
+  border: 1px solid rgba(56, 189, 248, 0.25) !important;
+}
+.cd-days,
+.cd-timer {
+  color: #38bdf8 !important;
+}
+[data-theme="light"] .cd-days,
+[data-theme="light"] .cd-timer {
+  color: #2563eb !important;
+}
+
+/* Clean Scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.45); }

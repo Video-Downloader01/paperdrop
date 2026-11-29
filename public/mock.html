@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -261,6 +261,7 @@
       .pal-pane { border-top: 1px solid var(--border); max-height: 260px; }
     }
   </style>
+  <link rel="stylesheet" href="/nextgen.css" />
 </head>
 <body>
 
@@ -477,7 +478,7 @@
       document.getElementById('themeToggle').textContent = icon;
       document.getElementById('cbtThemeBtn').textContent = icon;
     }
-    applyTheme(localStorage.getItem('pd_theme') || 'light');
+    applyTheme(localStorage.getItem('pd_theme') || 'dark');
 
     function toggleTheme() {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
