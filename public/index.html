@@ -377,6 +377,27 @@
     </div>
   </header>
 
+    <div id="countdownStrip" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:10px 18px;background:var(--bg-soft);border-bottom:1px solid var(--border);font-size:13px;font-weight:600;color:var(--muted);"></div>
+  <script>
+    (function(){
+      const exams = [
+        { name: 'JEE Main 2027', date: '2027-01-22', href: '/mock.html' },
+        { name: 'CBSE Boards 2027', date: '2027-02-15', href: '/trends.html?q=CBSE+Class+12+Physics' },
+        { name: 'NEET UG 2027', date: '2027-05-02', href: '/mock.html' },
+        { name: 'SSC CGL 2027', date: '2027-06-15', href: '/mock.html' }
+      ];
+      const strip = document.getElementById('countdownStrip');
+      const now = new Date();
+      exams.forEach((ex) => {
+        const days = Math.max(0, Math.ceil((new Date(ex.date) - now) / (1000 * 60 * 60 * 24)));
+        const a = document.createElement('a');
+        a.href = ex.href;
+        a.style.cssText = 'text-decoration:none;color:var(--text);padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--card);';
+        a.textContent = ex.name + ': ' + days + 'd left';
+        strip.appendChild(a);
+      });
+    })();
+  </script>
   <main class="hero">
     <h1>Any Exam Paper. One Click.</h1>
     <p class="sub">Direct previous year PDFs, admit card code lookup, repeated question insights, and instant practice — built for Indian students.</p>
@@ -541,5 +562,6 @@
   </script>
 </body>
 </html>
+
 
 

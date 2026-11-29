@@ -1,262 +1,139 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PaperDrop — Smart Student PDF Workspace</title>
+  <title>PaperDrop — Smart Study Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f8fafc;
       --card: #ffffff;
+      --bg-soft: #f1f5f9;
       --border: #e2e8f0;
       --text: #0f172a;
       --muted: #475569;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
       --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #131c31;
+      --bg-soft: #111827;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
 
     .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 14px clamp(16px, 4vw, 40px);
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 12px clamp(16px, 4vw, 36px); background: var(--card); border-bottom: 1px solid var(--border);
     }
-
-    .brand {
-      text-decoration: none;
-      color: var(--text);
-      font-size: 20px;
-      font-weight: 800;
-    }
-
+    .brand { text-decoration: none; color: var(--text); font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; }
     .top-search {
-      flex: 1;
-      max-width: 520px;
-      display: flex;
-      align-items: center;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 8px 6px 14px;
-      background: var(--bg);
+      flex: 1; max-width: 480px; display: flex; align-items: center;
+      border: 1px solid var(--border); border-radius: 10px; padding: 5px 6px 5px 14px; background: var(--bg);
     }
-
-    .top-search input {
-      flex: 1;
-      border: none;
-      outline: none;
-      background: transparent;
-      font-size: 14.5px;
-      font-family: inherit;
-    }
-
-    .top-search button {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 7px;
-      padding: 7px 14px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .top-search input { flex: 1; border: none; outline: none; background: transparent; color: var(--text); font-size: 14.5px; font-family: inherit; }
+    .top-search button { background: var(--primary); color: #fff; border: none; border-radius: 7px; padding: 7px 14px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .theme-btn { width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text); cursor: pointer; }
 
     .workspace {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 24px;
-      padding: 24px clamp(16px, 4vw, 40px);
-      max-width: 1440px;
-      width: 100%;
-      margin: 0 auto;
+      flex: 1; display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px;
+      padding: 20px clamp(14px, 3vw, 36px); max-width: 1460px; width: 100%; margin: 0 auto;
     }
 
-    .pdf-panel, .action-panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
+    .pdf-panel, .studio-panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
     }
-
-    .pdf-panel {
-      display: flex;
-      flex-direction: column;
-      min-height: 78vh;
-    }
-
-    .mode-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg);
-    }
-
+    .pdf-panel { display: flex; flex-direction: column; min-height: 80vh; }
+    .mode-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--bg-soft); }
     .mode-btn {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
+      padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--card);
+      color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
     }
+    .mode-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .pdf-frame { width: 100%; flex: 1; border: none; min-height: 70vh; background: #e2e8f0; }
 
-    .mode-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
+    .studio-panel { padding: 22px; display: flex; flex-direction: column; gap: 14px; height: fit-content; }
+    .badge {
+      display: inline-block; width: fit-content; background: var(--emerald); color: #fff;
+      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px;
     }
+    .paper-title { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.25; }
+    .paper-meta { font-size: 13.5px; color: var(--muted); }
 
-    .pdf-frame {
-      width: 100%;
-      flex: 1;
-      border: none;
-      min-height: 70vh;
-      background: #eef2f6;
-    }
-
-    .pdf-footer {
-      padding: 10px 16px;
-      font-size: 13px;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-    }
-
-    .action-panel {
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      height: fit-content;
-    }
-
-    .verified-badge {
-      display: inline-flex;
-      align-items: center;
-      width: fit-content;
-      background: var(--emerald);
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 6px 13px;
-      border-radius: 999px;
-    }
-
-    .paper-title {
-      font-size: 25px;
-      font-weight: 800;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-    }
-
-    .paper-meta { font-size: 14px; color: var(--muted); }
-
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .primary-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 12px;
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 15.5px;
-      font-weight: 700;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      font-family: inherit;
+      display: flex; align-items: center; justify-content: center; padding: 12px 14px; border-radius: 10px;
+      background: var(--primary); color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; font-family: inherit;
     }
-
-    .primary-btn:hover { background: var(--primary-hover); }
-
     .clean-btn {
-      width: 100%;
-      padding: 13px 18px;
-      border-radius: 12px;
-      background: #ecfdf5;
-      color: #065f46;
-      border: 1.5px solid #10b981;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
+      padding: 12px 14px; border-radius: 10px; background: var(--emerald-soft); color: var(--emerald);
+      border: 1.5px solid var(--emerald); font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit;
     }
-
-    .clean-btn:hover { background: #d1fae5; }
     .clean-btn:disabled { opacity: 0.6; cursor: wait; }
 
-    .secondary-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    /* 4-Tab Smart Study Studio */
+    .studio-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 5px;
+      border-radius: 12px; background: var(--bg-soft); border: 1px solid var(--border);
+    }
+    .s-tab {
+      padding: 8px 6px; border-radius: 8px; border: none; background: transparent;
+      color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .s-tab.active { background: var(--card); color: var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+    .tab-body { border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: var(--bg); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .field-input, .field-area, .field-select {
+      width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 14px; font-family: inherit; margin-bottom: 10px;
+    }
+    .field-area { min-height: 92px; resize: vertical; }
+    .small-btn {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--card);
+      color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .small-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .small-btn.green { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+
+    .out-box {
+      margin-top: 12px; padding: 12px; border-radius: 10px; background: var(--card);
+      border: 1px solid var(--border); font-size: 14px; line-height: 1.6; white-space: pre-wrap; max-height: 300px; overflow-y: auto;
     }
 
-    .sec-btn {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 13.5px;
-      font-weight: 600;
-      text-align: center;
-      text-decoration: none;
-      cursor: pointer;
-      font-family: inherit;
+    /* Interactive Flip Flashcard */
+    .flashcard {
+      min-height: 175px; padding: 20px; border-radius: 14px; border: 1.5px solid var(--primary);
+      background: var(--card); cursor: pointer; display: flex; flex-direction: column; justify-content: center; text-align: center; margin-top: 10px;
     }
-
-    .sec-btn:hover { border-color: var(--primary); color: var(--primary); }
-
-    .analysis-box {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      background: var(--bg);
-    }
-
-    .analysis-box h3 { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
-    .analysis-box p { font-size: 14px; color: var(--muted); line-height: 1.55; margin-bottom: 8px; }
-    .topic-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: var(--text); }
+    .fc-side { font-size: 11.5px; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 8px; }
+    .fc-text { font-size: 15.5px; font-weight: 600; line-height: 1.5; }
+    .fc-trick { font-size: 12.5px; color: var(--emerald); margin-top: 10px; font-weight: 600; }
 
     .state-box {
-      max-width: 560px;
-      margin: 80px auto;
-      text-align: center;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 36px 28px;
+      max-width: 540px; margin: 80px auto; text-align: center;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 34px 26px;
     }
-
-    .state-box h2 { font-size: 22px; margin-bottom: 10px; }
-    .state-box p { color: var(--muted); font-size: 15px; line-height: 1.6; }
 
     @media (max-width: 960px) {
       .workspace { grid-template-columns: 1fr; }
-      .pdf-panel { min-height: 55vh; }
+      .pdf-panel { min-height: 52vh; }
     }
   </style>
 </head>
@@ -268,175 +145,339 @@
       <input type="text" id="topQuery" placeholder="Search another exam paper..." required />
       <button type="submit">Go</button>
     </form>
+    <button type="button" id="themeToggle" class="theme-btn" title="Dark / Light Mode">🌙</button>
   </header>
 
   <div id="loadingBox" class="state-box">
-    <h2>Fetching AI-Verified Question Paper...</h2>
-    <p>Filtering out result/notice PDFs and preparing your clean preview.</p>
+    <h2>Fetching Verified Question Paper...</h2>
+    <p style="color:var(--muted); margin-top:8px;">Preparing your PDF & Smart Study Studio.</p>
   </div>
 
-  <div id="errorBox" class="state-box" style="display: none;">
-    <h2>Paper Nahi Mila</h2>
-    <p id="errorText"></p>
-    <p style="margin-top: 16px;"><a href="/">Wapas Home par jao</a></p>
+  <div id="errorBox" class="state-box" style="display:none;">
+    <h2>Paper Not Found</h2>
+    <p id="errorText" style="color:var(--muted); margin-top:8px;"></p>
+    <p style="margin-top:16px;"><a href="/" style="color:var(--primary); font-weight:700;">← Back to Home</a></p>
   </div>
 
-  <main id="workspace" class="workspace" style="display: none;">
+  <main id="workspace" class="workspace" style="display:none;">
     <section class="pdf-panel">
       <div class="mode-bar">
-        <button id="origModeBtn" class="mode-btn active" type="button">Original Official PDF</button>
-        <button id="cleanModeBtn" class="mode-btn" type="button" style="display: none;">Clean Practice PDF (No Answers)</button>
+        <button id="origModeBtn" class="mode-btn active" type="button">Original PDF</button>
+        <button id="cleanModeBtn" class="mode-btn" type="button" style="display:none;">Clean Practice PDF</button>
       </div>
       <iframe id="pdfFrame" class="pdf-frame" title="PDF Preview"></iframe>
-      <div class="pdf-footer" id="pdfFooter">Official Source | Via PaperDrop</div>
     </section>
 
-    <aside class="action-panel">
-      <div class="verified-badge" id="verifiedBadge">Verified Official PDF</div>
+    <aside class="studio-panel">
+      <div class="badge" id="verifiedBadge">Verified Official PDF</div>
       <h1 class="paper-title" id="paperTitle">Loading...</h1>
       <p class="paper-meta" id="paperMeta"></p>
 
-      <a id="downloadBtn" class="primary-btn" href="#">Download Original PDF</a>
-
-      <button id="generateCleanBtn" class="clean-btn" type="button">
-        Make Clean Practice PDF (Hide Answers + Separate Key)
-      </button>
-
-      <div class="secondary-row">
-        <a id="sourceLink" class="sec-btn" href="#" target="_blank" rel="noopener noreferrer">View Source URL</a>
-        <button id="analyzeBtn" class="sec-btn" type="button">AI Exam Analysis</button>
+      <div class="btn-row">
+        <a id="downloadBtn" class="primary-btn" href="#">Download PDF</a>
+        <button id="generateCleanBtn" class="clean-btn" type="button">✨ Clean Practice PDF</button>
       </div>
 
-      <div class="analysis-box" id="analysisBox">
-        <h3>Student Smart Insights</h3>
-        <p id="analysisStatus">
-          Response sheet me answers dikh rahe hain? Upar green button dabao — AI 10 sec me spoiler-free Clean Practice PDF bana dega!
-        </p>
-        <ul class="topic-list" id="topicList"></ul>
+      <!-- 4-Tab Smart Study Studio -->
+      <div class="studio-tabs">
+        <button type="button" class="s-tab active" data-tab="doubt">Doubt</button>
+        <button type="button" class="s-tab" data-tab="flashcards">Flashcards</button>
+        <button type="button" class="s-tab" data-tab="audio">🎧 Audio</button>
+        <button type="button" class="s-tab" data-tab="grade">Grade</button>
+      </div>
+
+      <div class="tab-body">
+        <!-- TAB 1: 1-Click Hint-First Doubt Solver -->
+        <div id="pane-doubt" class="tab-pane active">
+          <input id="doubtInput" class="field-input" type="text" placeholder="Enter Q.No or doubt (e.g. Q14 ya Explain Q5)" />
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="hintBtn" class="small-btn" type="button">💡 Give Hint First</button>
+            <button id="solveBtn" class="small-btn primary" type="button">Full Hinglish Solution</button>
+          </div>
+          <div id="doubtOut" class="out-box" style="display:none;"></div>
+        </div>
+
+        <!-- TAB 2: Active-Recall PYQ Flip Flashcards -->
+        <div id="pane-flashcards" class="tab-pane">
+          <button id="genCardsBtn" class="small-btn primary" type="button" style="width:100%;">Generate 10 Active-Recall Flashcards</button>
+          <div id="fcWrap" style="display:none;">
+            <div id="flashcardBox" class="flashcard" title="Tap to flip">
+              <div class="fc-side" id="fcSide">FRONT · TAP TO FLIP</div>
+              <div class="fc-text" id="fcText"></div>
+              <div class="fc-trick" id="fcTrick"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+              <button id="fcPrev" class="small-btn" type="button">← Prev</button>
+              <span id="fcCount" style="font-size:13px; font-weight:700; color:var(--muted);">1 / 10</span>
+              <button id="fcNext" class="small-btn primary" type="button">Next →</button>
+            </div>
+          </div>
+          <p id="fcMsg" style="font-size:13.5px; color:var(--muted); margin-top:10px;"></p>
+        </div>
+
+        <!-- TAB 3: 2-Min Audio Revision Brief -->
+        <div id="pane-audio" class="tab-pane">
+          <p style="font-size:13.5px; color:var(--muted); margin-bottom:10px;">Listen to a 2-minute spoken summary of top formulas, concepts & traps from this paper.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="playAudioBtn" class="small-btn green" type="button">▶ Play 2-Min Audio Brief</button>
+            <button id="stopAudioBtn" class="small-btn" type="button">⏹ Stop</button>
+          </div>
+          <div id="audioOut" class="out-box" style="display:none;"></div>
+        </div>
+
+        <!-- TAB 4: Board Examiner Answer Grader -->
+        <div id="pane-grade" class="tab-pane">
+          <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:8px;">
+            <input id="gradeQ" class="field-input" type="text" placeholder="Question No. (e.g. Q12)" />
+            <select id="gradeMax" class="field-select">
+              <option value="3">Max 3 Marks</option>
+              <option value="5" selected>Max 5 Marks</option>
+              <option value="10">Max 10 Marks</option>
+            </select>
+          </div>
+          <textarea id="gradeAns" class="field-area" placeholder="Paste or type your written answer here to get real board examiner marks & missing keywords..."></textarea>
+          <button id="gradeBtn" class="small-btn primary" type="button" style="width:100%;">Grade My Answer Like Examiner</button>
+          <div id="gradeOut" class="out-box" style="display:none;"></div>
+        </div>
       </div>
     </aside>
   </main>
 
   <script>
+    // Dark/Light Theme Sync
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('pd_theme', t);
+      document.getElementById('themeToggle').textContent = t === 'dark' ? '☀️' : '🌙';
+    }
+    applyTheme(localStorage.getItem('pd_theme') || 'light');
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    // Studio Tab Switching
+    document.querySelectorAll('.s-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.s-tab').forEach((t) => t.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach((p) => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(`pane-${tab.dataset.tab}`).classList.add('active');
+      });
+    });
+
     const params = new URLSearchParams(window.location.search);
     const q = (params.get('q') || '').trim();
-    const topQuery = document.getElementById('topQuery');
-    topQuery.value = q;
-
+    document.getElementById('topQuery').value = q;
     let currentPaper = null;
 
     document.getElementById('topSearchForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const nextQ = topQuery.value.trim();
-      if (nextQ) window.location.href = `/paper.html?q=${encodeURIComponent(nextQ)}`;
+      const nq = document.getElementById('topQuery').value.trim();
+      if (nq) window.location.href = `/paper.html?q=${encodeURIComponent(nq)}`;
     });
 
     function switchMode(mode) {
       if (!currentPaper) return;
       const frame = document.getElementById('pdfFrame');
       const dl = document.getElementById('downloadBtn');
-      const origBtn = document.getElementById('origModeBtn');
-      const cleanBtn = document.getElementById('cleanModeBtn');
+      const oBtn = document.getElementById('origModeBtn');
+      const cBtn = document.getElementById('cleanModeBtn');
 
       if (mode === 'clean' && currentPaper.cleanPreviewUrl) {
         frame.src = currentPaper.cleanPreviewUrl;
         dl.href = currentPaper.cleanDownloadUrl;
-        dl.textContent = 'Download Clean Practice PDF (No Answers)';
-        cleanBtn.classList.add('active');
-        origBtn.classList.remove('active');
+        dl.textContent = 'Download Clean PDF';
+        cBtn.classList.add('active');
+        oBtn.classList.remove('active');
       } else {
         frame.src = currentPaper.previewUrl;
         dl.href = currentPaper.downloadUrl;
-        dl.textContent = `Download Original PDF (${currentPaper.sizeMB} MB)`;
-        origBtn.classList.add('active');
-        cleanBtn.classList.remove('active');
+        dl.textContent = `Download PDF (${currentPaper.sizeMB} MB)`;
+        oBtn.classList.add('active');
+        cBtn.classList.remove('active');
       }
     }
 
     document.getElementById('origModeBtn').addEventListener('click', () => switchMode('orig'));
     document.getElementById('cleanModeBtn').addEventListener('click', () => switchMode('clean'));
 
+    // Clean Practice PDF
     document.getElementById('generateCleanBtn').addEventListener('click', async () => {
       if (!currentPaper) return;
       const btn = document.getElementById('generateCleanBtn');
       btn.disabled = true;
-      btn.textContent = 'AI Clean Practice PDF bana raha hai (10–20 sec)...';
-
+      btn.textContent = 'Building Clean PDF...';
       try {
         const resp = await fetch(`/api/clean-pdf/${currentPaper.slug}`, { method: 'POST' });
         const data = await resp.json();
-        if (!resp.ok) throw new Error(data.error || 'Clean PDF generation failed');
-
+        if (!resp.ok) throw new Error(data.error || 'Failed');
         currentPaper.cleanPreviewUrl = data.cleanPreviewUrl;
         currentPaper.cleanDownloadUrl = data.cleanDownloadUrl;
-
         document.getElementById('cleanModeBtn').style.display = 'inline-block';
-        btn.textContent = `Clean Practice PDF Ready (${data.sizeMB} MB) — Click to View`;
-        btn.disabled = false;
+        btn.textContent = '✓ Clean PDF Ready';
         switchMode('clean');
       } catch (err) {
+        btn.textContent = 'Retry Clean PDF';
+        alert(err.message);
+      } finally {
         btn.disabled = false;
-        btn.textContent = 'Retry Clean Practice PDF';
-        document.getElementById('analysisStatus').textContent = `Error: ${err.message}`;
       }
     });
 
-    document.getElementById('analyzeBtn').addEventListener('click', async () => {
-      if (!currentPaper) return;
-      const status = document.getElementById('analysisStatus');
-      const list = document.getElementById('topicList');
-      status.textContent = 'Gemini is reading this PDF for difficulty & top topics...';
-      list.innerHTML = '';
-
+    // TAB 1: Doubt Solver
+    async function askDoubt(mode) {
+      const ref = document.getElementById('doubtInput').value.trim();
+      const out = document.getElementById('doubtOut');
+      if (!ref || !currentPaper) return;
+      out.style.display = 'block';
+      out.textContent = mode === 'hint' ? 'Preparing Socratic hint...' : 'Solving step-by-step in Hinglish...';
       try {
-        const resp = await fetch(`/api/analyze/${currentPaper.slug}`, { method: 'POST' });
-        const data = await resp.json();
-        if (!resp.ok) throw new Error(data.error || 'Analysis failed');
-
-        status.innerHTML = `<strong>Type:</strong> ${data.paperType}  |  <strong>Difficulty:</strong> ${data.difficulty}<br/><br/>${data.studentTip}`;
-        (data.topTopics || []).forEach((t) => {
-          const li = document.createElement('li');
-          li.textContent = `• ${t}`;
-          list.appendChild(li);
+        const resp = await fetch(`/api/study/doubt/${currentPaper.slug}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ questionRef: ref, mode, lang: 'hinglish' })
         });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || 'Error');
+        out.textContent = data.answer;
       } catch (err) {
-        status.textContent = `Analysis error: ${err.message}`;
+        out.textContent = `Error: ${err.message}`;
+      }
+    }
+    document.getElementById('hintBtn').addEventListener('click', () => askDoubt('hint'));
+    document.getElementById('solveBtn').addEventListener('click', () => askDoubt('full'));
+
+    // TAB 2: Interactive Flashcards
+    let cards = [];
+    let fcIdx = 0;
+    let fcFlipped = false;
+
+    function renderCard() {
+      const c = cards[fcIdx];
+      document.getElementById('fcSide').textContent = fcFlipped ? `ANSWER · ${c.topic}` : `QUESTION · ${c.topic} (TAP TO FLIP)`;
+      document.getElementById('fcText').textContent = fcFlipped ? c.back : c.front;
+      document.getElementById('fcTrick').textContent = fcFlipped && c.trick ? `Tip: ${c.trick}` : '';
+      document.getElementById('fcCount').textContent = `${fcIdx + 1} / ${cards.length}`;
+    }
+
+    document.getElementById('flashcardBox').addEventListener('click', () => {
+      fcFlipped = !fcFlipped;
+      renderCard();
+    });
+    document.getElementById('fcPrev').addEventListener('click', () => {
+      if (fcIdx > 0) { fcIdx--; fcFlipped = false; renderCard(); }
+    });
+    document.getElementById('fcNext').addEventListener('click', () => {
+      if (fcIdx < cards.length - 1) { fcIdx++; fcFlipped = false; renderCard(); }
+    });
+
+    document.getElementById('genCardsBtn').addEventListener('click', async () => {
+      if (!currentPaper) return;
+      const msg = document.getElementById('fcMsg');
+      msg.textContent = 'Generating 10 high-yield flashcards from this PDF...';
+      try {
+        const resp = await fetch(`/api/study/flashcards/${currentPaper.slug}`, { method: 'POST' });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || 'Failed');
+        cards = data.cards || [];
+        fcIdx = 0;
+        fcFlipped = false;
+        msg.textContent = '';
+        document.getElementById('fcWrap').style.display = 'block';
+        renderCard();
+      } catch (err) {
+        msg.textContent = `Error: ${err.message}`;
+      }
+    });
+
+    // TAB 3: 2-Min Audio Brief (Free Browser SpeechSynthesis)
+    let audioScript = '';
+    document.getElementById('playAudioBtn').addEventListener('click', async () => {
+      if (!currentPaper) return;
+      const out = document.getElementById('audioOut');
+      out.style.display = 'block';
+
+      if (!audioScript) {
+        out.textContent = 'Preparing your 2-minute spoken exam revision brief...';
+        try {
+          const resp = await fetch(`/api/study/audio-brief/${currentPaper.slug}`, { method: 'POST' });
+          const data = await resp.json();
+          if (!resp.ok) throw new Error(data.error || 'Failed');
+          audioScript = data.script;
+          out.textContent = audioScript;
+        } catch (err) {
+          out.textContent = `Error: ${err.message}`;
+          return;
+        }
+      }
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(audioScript);
+        utter.lang = 'en-IN';
+        utter.rate = 1.05;
+        window.speechSynthesis.speak(utter);
+      }
+    });
+
+    document.getElementById('stopAudioBtn').addEventListener('click', () => {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    });
+
+    // TAB 4: Board Answer Grader
+    document.getElementById('gradeBtn').addEventListener('click', async () => {
+      if (!currentPaper) return;
+      const questionRef = document.getElementById('gradeQ').value.trim();
+      const studentAnswer = document.getElementById('gradeAns').value.trim();
+      const maxMarks = Number(document.getElementById('gradeMax').value);
+      const out = document.getElementById('gradeOut');
+      if (!questionRef || studentAnswer.length < 10) {
+        out.style.display = 'block';
+        out.textContent = 'Please enter Question No. and your written answer.';
+        return;
+      }
+      out.style.display = 'block';
+      out.textContent = 'Evaluating your answer against official marking scheme...';
+      try {
+        const resp = await fetch(`/api/study/grade-answer/${currentPaper.slug}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ questionRef, studentAnswer, maxMarks })
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || 'Failed');
+        out.textContent =
+          `Score: ${data.marksAwarded} / ${data.maxMarks} Marks\n` +
+          `Verdict: ${data.verdict}\n\n` +
+          `Strengths:\n• ${(data.strengths || []).join('\n• ')}\n\n` +
+          `Missing Keywords:\n• ${(data.missingKeywords || []).join('\n• ')}\n\n` +
+          `How to get full marks:\n${data.improvementTip}`;
+      } catch (err) {
+        out.textContent = `Error: ${err.message}`;
       }
     });
 
     async function loadPaper() {
-      if (!q) {
-        window.location.href = '/';
-        return;
-      }
-
+      if (!q) { window.location.href = '/'; return; }
       try {
         const resp = await fetch(`/api/fetch-paper?q=${encodeURIComponent(q)}`);
         const data = await resp.json();
         document.getElementById('loadingBox').style.display = 'none';
-
         if (!resp.ok) {
           document.getElementById('errorText').textContent = data.error || 'Could not load PDF.';
           document.getElementById('errorBox').style.display = 'block';
           return;
         }
-
         currentPaper = data;
-        document.getElementById('verifiedBadge').textContent = `Verified PDF · ${data.year} · ${data.cacheStatus}`;
+        document.getElementById('verifiedBadge').textContent = `Verified PDF · ${data.year}`;
         document.getElementById('paperTitle').textContent = data.title;
         document.getElementById('paperMeta').textContent = `Source: ${data.sourceName} · ${data.sizeMB} MB${data.pageCount ? ' · ' + data.pageCount + ' pages' : ''}`;
-        document.getElementById('pdfFooter').textContent = `Official Source: ${data.sourceName} | Via PaperDrop`;
-        document.getElementById('sourceLink').href = data.url;
-
-        if (data.hasCleanPdf) {
-          document.getElementById('cleanModeBtn').style.display = 'inline-block';
-        }
-
+        if (data.hasCleanPdf) document.getElementById('cleanModeBtn').style.display = 'inline-block';
         switchMode('orig');
         document.getElementById('workspace').style.display = 'grid';
       } catch {
         document.getElementById('loadingBox').style.display = 'none';
-        document.getElementById('errorText').textContent = 'Server se connect nahi ho paya. Check karo `node server.js` chal raha hai.';
+        document.getElementById('errorText').textContent = 'Server connection error.';
         document.getElementById('errorBox').style.display = 'block';
       }
     }

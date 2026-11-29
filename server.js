@@ -569,9 +569,12 @@ require('./mockRoutes')(app, { CACHE_DIR, slugify, aiLimiter, ensurePdfUnderLimi
 
 require('./telegramBot')(app, { CACHE_DIR });
 
+require('./studyRoutes')(app, { CACHE_DIR, slugify, aiLimiter, ensurePdfUnderLimit });
+
 app.listen(PORT, () => {
   console.log(`PaperDrop Hardened Server running at: http://localhost:${PORT}`);
 });
+
 
 
 
