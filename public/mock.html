@@ -432,7 +432,23 @@
 
   <!-- 4. SMART RESULT DASHBOARD -->
   <section id="resultView" class="result-wrap">
-    <div class="hero-score">
+    <div class="hero-score" style="grid-template-columns: auto 1.2fr 1fr;">
+      <div class="acc-ring-wrap">
+        <svg class="acc-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="accGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#10b981"/>
+              <stop offset="100%" stop-color="#22d3ee"/>
+            </linearGradient>
+          </defs>
+          <circle class="acc-ring-bg" cx="60" cy="60" r="50"/>
+          <circle id="accRingFg" class="acc-ring-fg" cx="60" cy="60" r="50"/>
+        </svg>
+        <div class="acc-ring-center">
+          <div class="acc-ring-pct" id="accRingPct">0%</div>
+          <div class="acc-ring-lbl">Accuracy</div>
+        </div>
+      </div>
       <div>
         <span class="grade-badge" id="gradeBadge">Exam Scorecard</span>
         <div class="big-score" id="kScore">0 / 0</div>
@@ -959,6 +975,10 @@
       document.getElementById('kScore').textContent = `${finalScore} / ${totalMax}`;
       document.getElementById('resSub').textContent = `Marking Applied: +${pos} Correct / ${neg} Negative · Overall Percentage: ${Math.max(0, scorePct)}%`;
       document.getElementById('kAcc').textContent = `${acc}%`;
+      const ringPct = document.getElementById('accRingPct');
+      const ringFg = document.getElementById('accRingFg');
+      if (ringPct) ringPct.textContent = `${acc}%`;
+      if (ringFg) ringFg.style.strokeDashoffset = String(314 - (314 * acc) / 100);
       document.getElementById('kRight').textContent = totalRight;
       document.getElementById('kWrong').textContent = totalWrong;
 

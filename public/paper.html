@@ -223,6 +223,7 @@
             <button id="playAudioBtn" class="small-btn green" type="button">▶ Play 2-Min Audio Brief</button>
             <button id="stopAudioBtn" class="small-btn" type="button">⏹ Stop</button>
           </div>
+          <div id="audioWave" class="audio-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           <div id="audioOut" class="out-box" style="display:none;"></div>
         </div>
 
@@ -417,12 +418,17 @@
         const utter = new SpeechSynthesisUtterance(audioScript);
         utter.lang = 'en-IN';
         utter.rate = 1.05;
+        const wave = document.getElementById('audioWave');
+        if (wave) wave.classList.add('playing');
+        utter.onend = () => { if (wave) wave.classList.remove('playing'); };
         window.speechSynthesis.speak(utter);
       }
     });
 
     document.getElementById('stopAudioBtn').addEventListener('click', () => {
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      const wave = document.getElementById('audioWave');
+      if (wave) wave.classList.remove('playing');
     });
 
     // TAB 4: Board Answer Grader
