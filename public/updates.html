@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PaperDrop — Live Exam Dates, Online Forms, Admit Cards & Results</title>
+  <title>PaperDrop — Live Forms, Admit Cards, Results & Step-by-Step Guides</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -46,8 +46,8 @@
     .nav-links a.active { color: var(--text); font-weight: 700; }
     .theme-btn { width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text); cursor: pointer; }
 
-    .container { max-width: 1260px; margin: 0 auto; padding: 36px 20px 80px; }
-    .top-row { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+    .container { max-width: 1260px; margin: 0 auto; padding: 34px 20px 80px; }
+    .top-row { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 22px; }
     h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(26px, 3.8vw, 38px); margin-bottom: 6px; }
     .sub { color: var(--muted); font-size: 15px; }
 
@@ -55,51 +55,107 @@
       display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
       background: rgba(5, 150, 105, 0.14); color: var(--green); font-size: 13px; font-weight: 700;
     }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 1.6s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.3); } }
 
-    .filter-bar { display: flex; gap: 10px; margin-bottom: 26px; flex-wrap: wrap; }
-    .filter-bar input {
-      flex: 1; min-width: 240px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); font-size: 15px; font-family: inherit;
+    /* Live Gemini Search Bar */
+    .live-search-form {
+      display: flex; gap: 10px; padding: 8px; border-radius: 16px; border: 2px solid var(--border);
+      background: var(--card); margin-bottom: 26px; box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+    }
+    .live-search-form:focus-within { border-color: var(--blue); }
+    .live-search-form input {
+      flex: 1; border: none; outline: none; background: transparent; color: var(--text);
+      font-size: 15.5px; padding: 8px 12px; font-family: inherit;
+    }
+    .live-search-form button {
+      padding: 11px 22px; border-radius: 10px; border: none; background: var(--blue);
+      color: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer; font-family: inherit;
     }
 
-    /* Countdown Cards Row */
-    .cd-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 30px; }
+    /* Unique Student Rapid-Fire Tip Loader */
+    .smart-loader {
+      display: none; padding: 24px; border-radius: 16px; border: 1.5px solid var(--blue);
+      background: var(--card); margin-bottom: 24px; text-align: center;
+    }
+    .loader-bar {
+      width: 220px; height: 5px; border-radius: 999px; background: var(--bg-soft);
+      margin: 0 auto 14px; overflow: hidden; position: relative;
+    }
+    .loader-bar::after {
+      content: ""; position: absolute; left: -40%; width: 45%; height: 100%;
+      background: var(--blue); border-radius: 999px; animation: slide 1.1s infinite ease-in-out;
+    }
+    @keyframes slide { 0% { left: -45%; } 100% { left: 105%; } }
+    .loader-title { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .loader-tip { font-size: 13.5px; color: var(--green); font-weight: 600; }
+
+    /* Countdown Cards */
+    .cd-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 28px; }
     .cd-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
       text-decoration: none; color: var(--text);
     }
     .cd-card:hover { border-color: var(--blue); }
-    .cd-name { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
-    .cd-date { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
-    .cd-timer { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: var(--blue); }
+    .cd-name { font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; margin-bottom: 4px; }
+    .cd-date { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+    .cd-timer { font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 700; color: var(--blue); }
 
-    /* Modern 3-Column SarkariResult-Style Board */
+    /* 3-Column Live Board */
     .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
     .col-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
-    .col-head {
-      padding: 15px 20px; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700; color: #fff;
-    }
+    .col-head { padding: 15px 20px; font-family: 'Space Grotesk', sans-serif; font-size: 16.5px; font-weight: 700; color: #fff; }
     .head-forms { background: var(--blue); }
     .head-admit { background: var(--purple); }
     .head-results { background: var(--green); }
 
     .item-list { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
     .alert-card {
-      padding: 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-soft);
+      padding: 15px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-soft);
+      cursor: pointer; transition: border-color 0.15s ease, transform 0.12s ease;
     }
-    .a-title { font-size: 14.5px; font-weight: 700; line-height: 1.4; margin-bottom: 6px; }
-    .a-meta { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; line-height: 1.45; }
-    .a-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .a-btn {
-      font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 8px; text-decoration: none;
-      border: 1px solid var(--border); background: var(--card); color: var(--text);
+    .alert-card:hover { border-color: var(--blue); transform: translateY(-1px); }
+    .a-title { font-size: 14.5px; font-weight: 700; line-height: 1.4; margin-bottom: 5px; }
+    .a-meta { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+    .a-hint { font-size: 12.5px; font-weight: 700; color: var(--blue); }
+
+    /* Full SarkariResult-Style Detail Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 60;
     }
-    .a-btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .modal-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      max-width: 720px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 28px;
+    }
+    .m-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .close-btn {
+      width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text); font-weight: 700; cursor: pointer;
+    }
+    .status-tag {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(5, 150, 105, 0.14); color: var(--green); margin-bottom: 8px;
+    }
+    .status-tag.pending { background: rgba(217, 119, 6, 0.16); color: var(--amber); }
+    .m-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    .m-box { padding: 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-soft); font-size: 13.5px; }
+    .m-box strong { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; }
+    .guide-list { list-style: none; margin: 12px 0 20px; display: flex; flex-direction: column; gap: 9px; }
+    .guide-list li {
+      padding: 11px 14px; border-radius: 10px; border-left: 3px solid var(--blue);
+      background: var(--bg-soft); font-size: 14px; line-height: 1.5;
+    }
+    .m-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .m-btn {
+      padding: 11px 18px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+    }
+    .m-btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
 
     @media (max-width: 980px) {
       .cd-grid { grid-template-columns: repeat(2, 1fr); }
-      .cols { grid-template-columns: 1fr; }
+      .cols, .m-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -119,14 +175,22 @@
   <main class="container">
     <div class="top-row">
       <div>
-        <h1>Live Exam Dates, Online Forms & Results</h1>
-        <p class="sub">Auto-updated via Gemini live search · Har form aur exam ke saath direct PYQ PDF & Official Portal link.</p>
+        <h1>Live Exam Forms, Admit Cards & Results</h1>
+        <p class="sub">Kisi bhi update par click karke poori eligibility, fees, dates aur step-by-step official guide dekho — ya upar koi bhi exam live search karo.</p>
       </div>
       <div class="live-pill"><span class="dot"></span><span id="syncText">Syncing live...</span></div>
     </div>
 
-    <div class="filter-bar">
-      <input type="text" id="filterInput" placeholder="Filter by exam name (e.g. SSC, JEE, NEET, CBSE, UPSC, RRB)..." />
+    <form id="liveSearchForm" class="live-search-form">
+      <input type="text" id="liveSearchInput" placeholder="Search any Form, Admit Card, or Result live (e.g. SSC GD 2026 Result, RRB NTPC Form, JEE Main Admit Card)..." required />
+      <button type="submit">Check Live Status</button>
+    </form>
+
+    <!-- Unique Student Rapid-Fire Loader -->
+    <div id="smartLoader" class="smart-loader">
+      <div class="loader-bar"></div>
+      <div class="loader-title" id="loaderTitle">Checking live official portals...</div>
+      <div class="loader-tip" id="loaderTip">Exam Tip: Always attempt easy 100% sure questions first in CBT exams.</div>
     </div>
 
     <div id="cdGrid" class="cd-grid"></div>
@@ -134,20 +198,43 @@
     <div class="cols">
       <section class="col-box">
         <div class="col-head head-forms">📝 Latest Online Forms</div>
-        <div id="formsList" class="item-list">Loading live forms...</div>
+        <div id="formsList" class="item-list"></div>
       </section>
 
       <section class="col-box">
         <div class="col-head head-admit">🎫 Admit Cards & Exam Dates</div>
-        <div id="admitList" class="item-list">Loading live schedules...</div>
+        <div id="admitList" class="item-list"></div>
       </section>
 
       <section class="col-box">
         <div class="col-head head-results">🏆 Latest Results</div>
-        <div id="resultsList" class="item-list">Loading live results...</div>
+        <div id="resultsList" class="item-list"></div>
       </section>
     </div>
   </main>
+
+  <!-- Full Detail & Step-by-Step Guide Modal -->
+  <div id="detailModal" class="modal-bg">
+    <div class="modal-card">
+      <div class="m-top">
+        <div>
+          <span id="mBadge" class="status-tag">Active</span>
+          <h2 id="mTitle" style="font-family:'Space Grotesk',sans-serif; font-size:23px;"></h2>
+          <p id="mOrg" style="color:var(--muted); font-size:14px; margin-top:3px;"></p>
+        </div>
+        <button id="closeModalBtn" class="close-btn" type="button">✕</button>
+      </div>
+
+      <p id="mStatusMsg" style="font-size:14.5px; line-height:1.55; padding:12px 14px; border-radius:10px; background:var(--bg-soft); border:1px solid var(--border);"></p>
+
+      <div id="mGrid" class="m-grid"></div>
+
+      <h3 style="font-family:'Space Grotesk',sans-serif; font-size:17px; margin-top:16px;">Step-by-Step Official Guide</h3>
+      <ul id="mSteps" class="guide-list"></ul>
+
+      <div id="mActions" class="m-actions"></div>
+    </div>
+  </div>
 
   <script>
     function applyTheme(t) {
@@ -160,19 +247,137 @@
       applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
 
+    // Unique Rotating Exam Tips & Rapid Formulas during loading
+    const RAPID_TIPS = [
+      'Quick Formula: (a + b)^2 - (a - b)^2 = 4ab — saves 20 seconds in SSC Quant!',
+      'Exam Strategy: With -0.50 negative marking, never guess blindly unless 2 options are eliminated.',
+      'GK Fact: Article 32 of the Indian Constitution is called the "Heart and Soul" by Dr. B.R. Ambedkar.',
+      'Physics Quickie: Resistance R = rho * (L / A) — doubling length at constant volume makes R = 4x.',
+      'Smart Prep: Solving the last 5 years PYQs covers ~65-75% of repeated exam patterns.'
+    ];
+    let tipTimer = null;
+
+    function showLoader(titleText) {
+      const box = document.getElementById('smartLoader');
+      document.getElementById('loaderTitle').textContent = titleText;
+      let idx = Math.floor(Math.random() * RAPID_TIPS.length);
+      document.getElementById('loaderTip').textContent = RAPID_TIPS[idx];
+      box.style.display = 'block';
+      clearInterval(tipTimer);
+      tipTimer = setInterval(() => {
+        idx = (idx + 1) % RAPID_TIPS.length;
+        document.getElementById('loaderTip').textContent = RAPID_TIPS[idx];
+      }, 2400);
+    }
+
+    function hideLoader() {
+      clearInterval(tipTimer);
+      document.getElementById('smartLoader').style.display = 'none';
+    }
+
     let liveData = null;
 
+    function openDetailModal(d) {
+      const badge = document.getElementById('mBadge');
+      badge.textContent = d.statusBadge || (d.isReleased ? 'Live & Active' : 'Not Yet Released');
+      badge.className = d.isReleased === false ? 'status-tag pending' : 'status-tag';
+
+      document.getElementById('mTitle').textContent = d.title || 'Exam Details';
+      document.getElementById('mOrg').textContent = d.organization || 'Official Conducting Body';
+      document.getElementById('mStatusMsg').textContent = d.statusMessage || 'Check the official portal below for latest updates.';
+
+      const grid = document.getElementById('mGrid');
+      grid.textContent = '';
+
+      const datesStr = (d.importantDates || []).map((x) => `${x.label}: ${x.value}`).join(' | ') || 'Check Official Notice';
+      [
+        ['Important Dates', datesStr],
+        ['Application Fees', d.fees || 'N/A'],
+        ['Age Limit', d.ageLimit || 'N/A'],
+        ['Eligibility & Scope', `${d.eligibility || ''} ${d.vacanciesOrScope ? '· ' + d.vacanciesOrScope : ''}`.trim() || 'Check Official Notice']
+      ].forEach(([lbl, val]) => {
+        const box = document.createElement('div');
+        box.className = 'm-box';
+        const st = document.createElement('strong');
+        st.textContent = lbl;
+        const sp = document.createElement('span');
+        sp.textContent = val;
+        box.appendChild(st);
+        box.appendChild(sp);
+        grid.appendChild(box);
+      });
+
+      const stepsUl = document.getElementById('mSteps');
+      stepsUl.textContent = '';
+      (d.stepByStepGuide || []).forEach((step) => {
+        const li = document.createElement('li');
+        li.textContent = step;
+        stepsUl.appendChild(li);
+      });
+
+      const act = document.getElementById('mActions');
+      act.textContent = '';
+      if (d.officialUrl && d.officialUrl.startsWith('http')) {
+        const a = document.createElement('a');
+        a.className = 'm-btn primary';
+        a.href = d.officialUrl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = 'Open Official Website ↗';
+        act.appendChild(a);
+      }
+      if (d.pyqQuery) {
+        const pyq = document.createElement('a');
+        pyq.className = 'm-btn';
+        pyq.href = `/paper.html?q=${encodeURIComponent(d.pyqQuery)}`;
+        pyq.textContent = '📄 Get PYQ PDF';
+        act.appendChild(pyq);
+      }
+      const mock = document.createElement('a');
+      mock.className = 'm-btn';
+      mock.href = '/mock.html';
+      mock.textContent = '📝 Practice CBT Mock';
+      act.appendChild(mock);
+
+      document.getElementById('detailModal').style.display = 'flex';
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      document.getElementById('detailModal').style.display = 'none';
+    });
+
+    async function fetchFullGuide(query, category) {
+      showLoader(`Fetching live official details & step-by-step guide for "${query}"...`);
+      try {
+        const resp = await fetch('/api/update-detail', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query, category })
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || 'Could not load details');
+        openDetailModal(data);
+      } catch (err) {
+        alert(`Error: ${err.message}`);
+      } finally {
+        hideLoader();
+      }
+    }
+
+    document.getElementById('liveSearchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = document.getElementById('liveSearchInput').value.trim();
+      if (q) fetchFullGuide(q, 'live-search');
+    });
+
     function renderCountdowns() {
-      if (!liveData) return;
       const grid = document.getElementById('cdGrid');
       grid.textContent = '';
       const now = Date.now();
-
       (liveData.upcomingExams || []).forEach((ex) => {
         const diff = new Date(ex.dateISO).getTime() - now;
         const days = Math.max(0, Math.floor(diff / (1000 * 60 * 60 * 24)));
         const hrs = Math.max(0, Math.floor((diff / (1000 * 60 * 60)) % 24));
-
         const a = document.createElement('a');
         a.className = 'cd-card';
         a.href = ex.href || '/mock.html';
@@ -196,22 +401,10 @@
       });
     }
 
-    function renderColumn(containerId, items, type, filter) {
+    function renderColumn(containerId, items, type) {
       const box = document.getElementById(containerId);
       box.textContent = '';
-      const f = filter.trim().toLowerCase();
-      const filtered = (items || []).filter((it) => JSON.stringify(it).toLowerCase().includes(f));
-
-      if (filtered.length === 0) {
-        const p = document.createElement('p');
-        p.style.color = 'var(--muted)';
-        p.style.fontSize = '13.5px';
-        p.textContent = 'No matching updates right now.';
-        box.appendChild(p);
-        return;
-      }
-
-      filtered.forEach((it) => {
+      (items || []).forEach((it) => {
         const card = document.createElement('div');
         card.className = 'alert-card';
 
@@ -221,65 +414,41 @@
 
         const meta = document.createElement('div');
         meta.className = 'a-meta';
-        if (type === 'form') {
-          meta.textContent = `${it.org || ''} · Last Date: ${it.lastDate || 'Check Portal'} · ${it.eligibility || ''}`;
-        } else if (type === 'admit') {
-          meta.textContent = `${it.org || ''} · Exam Date: ${it.examDate || 'TBA'} · Status: ${it.status || ''}`;
-        } else {
-          meta.textContent = `${it.org || ''} · ${it.declaredDate || ''} · ${it.status || 'Live'}`;
-        }
+        meta.textContent = type === 'form'
+          ? `${it.org || ''} · Last Date: ${it.lastDate || 'Check Notice'} · ${it.eligibility || ''}`
+          : type === 'admit'
+            ? `${it.org || ''} · Exam Date: ${it.examDate || 'TBA'} · ${it.status || ''}`
+            : `${it.org || ''} · ${it.declaredDate || ''} · ${it.status || 'Live'}`;
 
-        const actions = document.createElement('div');
-        actions.className = 'a-actions';
-
-        if (it.officialUrl && it.officialUrl.startsWith('http')) {
-          const off = document.createElement('a');
-          off.className = 'a-btn primary';
-          off.href = it.officialUrl;
-          off.target = '_blank';
-          off.rel = 'noopener noreferrer';
-          off.textContent = type === 'form' ? 'Official Apply Link ↗' : type === 'admit' ? 'Official Portal ↗' : 'Check Result ↗';
-          actions.appendChild(off);
-        }
-
-        if (it.pyqQuery) {
-          const pyq = document.createElement('a');
-          pyq.className = 'a-btn';
-          pyq.href = `/paper.html?q=${encodeURIComponent(it.pyqQuery)}`;
-          pyq.textContent = '📄 Get PYQ PDF';
-          actions.appendChild(pyq);
-        }
+        const hint = document.createElement('div');
+        hint.className = 'a-hint';
+        hint.textContent = 'View Full Eligibility, Fees & Step-by-Step Guide →';
 
         card.appendChild(title);
         card.appendChild(meta);
-        card.appendChild(actions);
+        card.appendChild(hint);
+        card.addEventListener('click', () => fetchFullGuide(it.title, type));
         box.appendChild(card);
       });
     }
 
-    function renderAll(filter = '') {
-      if (!liveData) return;
-      renderCountdowns();
-      renderColumn('formsList', liveData.latestForms, 'form', filter);
-      renderColumn('admitList', liveData.admitCards, 'admit', filter);
-      renderColumn('resultsList', liveData.latestResults, 'result', filter);
-    }
-
-    document.getElementById('filterInput').addEventListener('input', (e) => renderAll(e.target.value));
-
-    async function loadLiveUpdates() {
+    async function init() {
+      showLoader('Syncing live Indian exam forms, admit cards & results...');
       try {
         const resp = await fetch('/api/live-updates');
         liveData = await resp.json();
         const dt = new Date(liveData.updatedAt);
         document.getElementById('syncText').textContent = `Live Synced · ${dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-        renderAll();
-      } catch {
-        document.getElementById('syncText').textContent = 'Offline fallback';
+        renderCountdowns();
+        renderColumn('formsList', liveData.latestForms, 'form');
+        renderColumn('admitList', liveData.admitCards, 'admit');
+        renderColumn('resultsList', liveData.latestResults, 'result');
+      } finally {
+        hideLoader();
       }
     }
 
-    loadLiveUpdates();
+    init();
   </script>
 </body>
 </html>
