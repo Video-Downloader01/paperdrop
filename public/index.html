@@ -3,60 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PaperDrop — Instant Previous Year Exam Papers, Code Decoder & Mock Tests</title>
-  <meta name="description" content="Find verified previous year question papers in one click, decode admit card subject codes, see most-repeated questions, and practice live mock tests." />
+  <title>PaperDrop — Any Exam Paper. One Click.</title>
+  <meta name="description" content="Instant verified previous year question papers, live CBT mock center, real-time exam forms & results, cutoff reality engine, and admit card code decoder." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #ffffff;
-      --bg-soft: #f8fafc;
-      --card: #ffffff;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --emerald: #059669;
-      --shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
-    }
-
-    [data-theme="dark"] {
-      --bg: #0b1120;
-      --bg-soft: #111827;
-      --card: #131c31;
-      --border: #1e293b;
+      --bg: #050811;
+      --glass: rgba(15, 23, 42, 0.62);
+      --glass-strong: rgba(15, 23, 42, 0.82);
+      --border: rgba(148, 163, 184, 0.16);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --primary-soft: rgba(59, 130, 246, 0.14);
+      --cyan: #22d3ee;
+      --blue: #3b82f6;
+      --indigo: #6366f1;
       --emerald: #10b981;
-      --shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      --red: #ef4444;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      transition: background 0.2s ease, color 0.2s ease;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Architectural grid + centered indigo-cyan aurora ring */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(620px 380px at 50% 24%, rgba(34, 211, 238, 0.17) 0%, rgba(99, 102, 241, 0.15) 45%, transparent 75%),
+        radial-gradient(900px 420px at 50% 0%, rgba(59, 130, 246, 0.12) 0%, transparent 70%),
+        linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    /* Floating Glass Capsule Navbar (Exact Mockup #1) */
+    .nav-wrap {
+      padding: 18px 20px 0;
+      width: 100%;
+    }
+
     .navbar {
+      max-width: 1180px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 15px clamp(18px, 5vw, 56px);
-      border-bottom: 1px solid var(--border);
-      background: var(--bg);
+      padding: 11px 16px 11px 22px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
     }
 
     .brand {
@@ -64,469 +76,679 @@
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: var(--text);
+      color: #ffffff;
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.65));
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 26px;
     }
 
     .nav-links a {
       text-decoration: none;
-      color: var(--muted);
-      font-size: 14.5px;
+      color: #cbd5e1;
+      font-size: 14px;
       font-weight: 500;
+      transition: color 0.15s ease;
     }
 
     .nav-links a:hover, .nav-links a.active {
-      color: var(--text);
-      font-weight: 600;
+      color: #ffffff;
     }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .icon-btn {
+    .tg-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text);
-      cursor: pointer;
-      font-size: 15px;
-    }
-
-    .pass-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      background: var(--primary-soft);
-      color: var(--primary);
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: #e2e8f0;
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 600;
       text-decoration: none;
     }
 
-    /* Real Live Exam Countdown Strip */
-    .countdown-strip {
-      display: flex;
+    .tg-pill:hover { border-color: var(--cyan); color: #fff; }
+
+    .pass-pill {
+      display: inline-flex;
       align-items: center;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #06b6d4 0%, #4f46e5 100%);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 0 22px rgba(6, 182, 212, 0.35);
+    }
+
+    .pass-pill:hover { filter: brightness(1.1); }
+
+    /* Floating Colored-Dot Live Countdown Pills */
+    .countdown-row {
+      display: flex;
       justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
-      padding: 10px 18px;
-      background: var(--bg-soft);
-      border-bottom: 1px solid var(--border);
+      margin: 22px auto 0;
+      padding: 0 16px;
     }
 
     .cd-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
+      gap: 8px;
+      padding: 7px 14px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
       text-decoration: none;
-      color: var(--text);
-      font-size: 12.5px;
+      color: #f8fafc;
+      font-size: 13px;
       font-weight: 600;
+      backdrop-filter: blur(10px);
     }
 
-    .cd-pill:hover { border-color: var(--primary); }
-    .cd-days { color: var(--primary); font-weight: 700; }
+    .cd-pill:hover { border-color: var(--cyan); }
+    .cd-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .dot-red { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+    .dot-green { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+    .dot-cyan { background: #22d3ee; box-shadow: 0 0 8px #22d3ee; }
+    .dot-violet { background: #a78bfa; box-shadow: 0 0 8px #a78bfa; }
+    .cd-days { color: #94a3b8; font-weight: 500; }
 
+    /* Center Hero */
     .hero {
       flex: 1;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 44px 20px 56px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 56px 20px 48px;
       text-align: center;
-      max-width: 860px;
-      width: 100%;
-      margin: 0 auto;
     }
 
     .hero h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(32px, 5vw, 54px);
+      font-size: clamp(38px, 5.8vw, 66px);
       font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.08;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 .grad {
+      display: block;
+      background: linear-gradient(90deg, #22d3ee 0%, #3b82f6 52%, #818cf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Clean Mode Pills */
+    .mode-row {
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
       margin-bottom: 14px;
     }
 
-    .hero .sub {
-      font-size: clamp(15.5px, 2vw, 18.5px);
-      color: var(--muted);
-      max-width: 560px;
-      margin-bottom: 28px;
-      line-height: 1.55;
-    }
-
-    .mode-tabs {
-      display: inline-flex;
-      gap: 6px;
-      padding: 5px;
-      border-radius: 14px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
     .mode-tab {
-      padding: 8px 16px;
-      border-radius: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
-      font-family: inherit;
       cursor: pointer;
+      font-family: inherit;
     }
 
     .mode-tab.active {
-      background: var(--card);
-      color: var(--text);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
     }
+
+    /* Luminous Command Bar */
+    .cmd-wrap { width: 100%; max-width: 650px; }
 
     .search-form {
-      width: 100%;
-      max-width: 680px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      padding: 8px 8px 8px 18px;
-      box-shadow: var(--shadow);
+      gap: 10px;
+      padding: 7px 7px 7px 18px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 36px rgba(34, 211, 238, 0.16), 0 18px 40px rgba(0, 0, 0, 0.55);
     }
 
-    .search-form:focus-within { border-color: var(--primary); }
+    .search-form:focus-within {
+      border-color: #22d3ee;
+      box-shadow: 0 0 42px rgba(34, 211, 238, 0.28), 0 18px 40px rgba(0, 0, 0, 0.6);
+    }
 
     .search-input {
       flex: 1;
       border: none;
       outline: none;
       background: transparent;
-      color: var(--text);
-      font-size: 16.5px;
+      color: #ffffff;
+      font-size: 16px;
       font-family: inherit;
       min-width: 0;
     }
 
+    .search-input::placeholder { color: #64748b; }
+
     .mic-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--muted);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      flex-shrink: 0;
     }
 
-    .mic-btn.listening { border-color: #ef4444; color: #ef4444; }
+    .mic-btn:hover { color: #22d3ee; }
+    .mic-btn.listening { color: #ef4444; }
 
     .go-btn {
-      background: var(--primary);
-      color: #ffffff;
+      padding: 11px 22px;
+      border-radius: 10px;
       border: none;
-      border-radius: 12px;
-      padding: 12px 24px;
-      font-size: 15.5px;
+      background: linear-gradient(90deg, #0ea5e9 0%, #2563eb 100%);
+      color: #ffffff;
+      font-size: 15px;
       font-weight: 700;
-      font-family: inherit;
       cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .go-btn:hover { background: var(--primary-hover); }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 18px;
-      max-width: 680px;
-    }
-
-    .chip {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--muted);
-      font-size: 13.5px;
-      font-weight: 500;
       font-family: inherit;
-      cursor: pointer;
+      box-shadow: 0 0 18px rgba(14, 165, 233, 0.4);
     }
 
-    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .go-btn:hover { filter: brightness(1.1); }
 
-    .quick-strip {
+    .kbd-hint {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 8px;
+      padding-right: 4px;
+    }
+
+    /* 4-Column Rich Visual Bento Grid (Exact Mockup #1) */
+    .bento-grid {
       width: 100%;
-      max-width: 860px;
-      margin-top: 48px;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 34px;
       text-align: left;
     }
 
-    .q-card {
+    .bento-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       padding: 20px;
       border-radius: 16px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
       text-decoration: none;
-      color: var(--text);
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      color: #f8fafc;
+      min-height: 270px;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .q-card:hover { border-color: var(--primary); transform: translateY(-2px); }
-    .q-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 16.5px; font-weight: 700; margin-bottom: 6px; }
-    .q-card p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+    .bento-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.55);
+      box-shadow: 0 0 32px rgba(34, 211, 238, 0.14), 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
 
-    .footer {
-      border-top: 1px solid var(--border);
-      padding: 20px clamp(18px, 5vw, 56px);
+    .b-head {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .b-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: #22d3ee;
+      flex-shrink: 0;
+    }
+
+    .b-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .b-visual {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    /* Mini Visual 1: CBT Mock UI */
+    .mini-cbt {
+      position: relative;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .live-badge {
+      position: absolute;
+      top: -9px;
+      right: 10px;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #f87171;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Mini Visual 2: Live Alerts Feed */
+    .mini-feed { display: flex; flex-direction: column; gap: 8px; }
+    .feed-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .feed-row.glow { border-color: rgba(34, 211, 238, 0.45); background: rgba(34, 211, 238, 0.08); }
+
+    /* Mini Visual 4: Laser Scan Admit Card */
+    .scan-box {
+      position: relative;
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      overflow: hidden;
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      font-size: 13.5px;
+      gap: 10px;
+    }
+    .scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #22d3ee, transparent);
+      box-shadow: 0 0 12px #22d3ee;
+      animation: laser 2.2s infinite ease-in-out;
+    }
+    @keyframes laser {
+      0%, 100% { top: 12%; }
+      50% { top: 86%; }
+    }
+
+    .b-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
       color: var(--muted);
     }
 
-    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
-    .footer-links a { color: var(--muted); text-decoration: none; }
-    .footer-links a:hover { color: var(--text); }
+    .b-cta {
+      padding: 5px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(30, 41, 59, 0.7);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 600;
+    }
 
-    @media (max-width: 760px) {
+    .footer {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .footer a { color: #94a3b8; text-decoration: none; margin-left: 18px; }
+    .footer a:hover { color: #ffffff; }
+
+    @media (max-width: 1020px) {
+      .bento-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
-      .quick-strip { grid-template-columns: 1fr; margin-top: 32px; }
-      .go-btn { padding: 12px 16px; font-size: 14.5px; }
+    }
+    @media (max-width: 600px) {
+      .bento-grid { grid-template-columns: 1fr; }
+      .tg-pill { display: none; }
     }
   </style>
-  <link rel="stylesheet" href="/nextgen.css" />
 </head>
 <body>
+  <div class="aurora-bg" aria-hidden="true"></div>
 
-  <header class="navbar">
-    <a href="/" class="brand">
-      <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <rect x="4" y="3" width="20" height="22" rx="4" stroke="#2563EB" stroke-width="2.2" fill="rgba(37,99,235,0.1)"/>
-        <path d="M14 9.5c0 0-3.5 3.8-3.5 6a3.5 3.5 0 0 0 7 0c0-2.2-3.5-6-3.5-6Z" fill="#2563EB"/>
-      </svg>
-      <span>PaperDrop</span>
-    </a>
+  <div class="nav-wrap">
+    <header class="navbar">
+      <a href="/" class="brand">
+        <svg class="brand-icon" width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2.5C14 2.5 5 11.2 5 17.5a9 9 0 0 0 18 0C23 11.2 14 2.5 14 2.5Z" fill="url(#pdGrad)"/>
+          <path d="M11 17.5a3 3 0 0 0 3 3" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="pdGrad" x1="5" y1="2" x2="23" y2="26" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#22D3EE"/>
+              <stop offset="1" stop-color="#2563EB"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>PaperDrop</span>
+      </a>
 
-    <nav class="nav-links">
-      <a href="/" class="active">Search</a>
-      <a href="/updates.html">Live Alerts</a><a href="/mock.html">CBT Mock Test</a>
-      <a href="/cutoff.html">Cutoff Reality</a><a href="/bundle.html">Chapter Bundle</a>
-      <a href="/upload.html">Library</a>
-    </nav>
+      <nav class="nav-links">
+        <a href="/" class="active">Search</a>
+        <a href="/updates.html">Live Alerts</a>
+        <a href="/mock.html">CBT Mock</a>
+        <a href="/cutoff.html">Cutoff Reality</a>
+        <a href="/bundle.html">Bundle</a>
+      </nav>
 
-    <div class="nav-right">
-      <button type="button" id="themeToggle" class="icon-btn" title="Switch Dark / Light Mode" aria-label="Toggle theme">🌙</button>
-      <a href="https://t.me/PaperDropPYQBot" target="_blank" rel="noopener noreferrer" class="pass-btn">Telegram Bot</a>
-      <a href="/pass.html" class="pass-btn">Exam Pass ₹49</a>
-    </div>
-  </header>
+      <div class="nav-right">
+        <a href="https://t.me/PaperDropPYQBot" target="_blank" rel="noopener noreferrer" class="tg-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          <span>Telegram Bot</span>
+        </a>
+        <a href="/pass.html" class="pass-pill">Exam Pass ₹49</a>
+      </div>
+    </header>
+  </div>
 
-  <!-- Official 2027 Live Exam Countdown Strip -->
-  <div id="countdownStrip" class="countdown-strip" aria-label="Upcoming Official Exam Countdowns"></div>
+  <!-- Glowing Colored-Dot Live 2027 Countdowns -->
+  <div id="countdownRow" class="countdown-row"></div>
 
   <main class="hero">
-    <h1>Any Exam Paper. One Click.</h1>
-    <p class="sub">Direct previous year PDFs, admit card code decoder, repeated question insights, and live bilingual CBT mock tests.</p>
+    <h1>Any Exam Paper.<span class="grad">One Click.</span></h1>
 
-    <div class="mode-tabs" role="tablist">
+    <div class="mode-row" role="tablist">
       <button type="button" class="mode-tab active" data-mode="pdf">Find Paper PDF</button>
       <button type="button" class="mode-tab" data-mode="code">Admit Card Code</button>
       <button type="button" class="mode-tab" data-mode="trends">Most Repeated</button>
     </div>
 
-    <form class="search-form" id="searchForm">
-      <input
-        type="text"
-        id="queryInput"
-        class="search-input"
-        placeholder="e.g. SSC GD 2025 paper, CBSE Class 12 Physics 2023..."
-        autocomplete="off"
-        required
-      />
-      <button type="button" id="micBtn" class="mic-btn" title="Speak Exam Name" aria-label="Voice Search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-          <line x1="12" x2="12" y1="19" y2="22"/>
+    <div class="cmd-wrap">
+      <form class="search-form" id="searchForm">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
         </svg>
-      </button>
-      <button type="submit" id="goBtn" class="go-btn">Get PDF</button>
-    </form>
+        <input type="text" id="queryInput" class="search-input" placeholder="SSC GD 2025 paper" autocomplete="off" required />
+        <button type="button" id="micBtn" class="mic-btn" title="Voice Search" aria-label="Voice Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+        </button>
+        <button type="submit" id="goBtn" class="go-btn">Get PDF</button>
+      </form>
+      <div class="kbd-hint">[ Ctrl + K ]</div>
+    </div>
 
-    <div class="chips" id="chipsBox"></div>
+    <!-- 4-Column Rich Visual Bento Grid (Exact Mockup #1) -->
+    <section class="bento-grid">
+      <!-- Card 1: Live CBT Mock Center -->
+      <a href="/mock.html" class="bento-card">
+        <div class="b-head">
+          <span class="b-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+          </span>
+          <div class="b-title">Live CBT<br/>Mock Center</div>
+        </div>
+        <div class="b-visual">
+          <div class="mini-cbt">
+            <span class="live-badge">● LIVE</span>
+            <svg viewBox="0 0 190 78" width="100%" aria-hidden="true">
+              <rect x="6" y="10" width="90" height="6" rx="3" fill="#334155"/>
+              <rect x="6" y="24" width="74" height="5" rx="2.5" fill="#1e293b"/>
+              <rect x="6" y="36" width="60" height="5" rx="2.5" fill="#1e293b"/>
+              <rect x="6" y="48" width="80" height="5" rx="2.5" fill="#1e293b"/>
+              <rect x="112" y="46" width="10" height="22" rx="2" fill="#2563eb"/>
+              <rect x="128" y="34" width="10" height="34" rx="2" fill="#06b6d4"/>
+              <rect x="144" y="24" width="10" height="44" rx="2" fill="#22d3ee"/>
+              <rect x="160" y="16" width="10" height="52" rx="2" fill="#10b981"/>
+            </svg>
+          </div>
+        </div>
+        <div class="b-foot">
+          <span>EN / हिन्दी CBT</span>
+          <span class="b-cta">Take Test</span>
+        </div>
+      </a>
 
-    <section class="quick-strip">
-      <a href="/mock.html" class="q-card">
-        <h3>Live CBT Mock Center</h3>
-        <p>Official SSC, JEE, NEET & RRB patterns with English/Hindi toggle and instant scorecards.</p>
+      <!-- Card 2: Live Forms & Results -->
+      <a href="/updates.html" class="bento-card">
+        <div class="b-head">
+          <span class="b-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          </span>
+          <div class="b-title">Live Forms &<br/>Results</div>
+        </div>
+        <div class="b-visual">
+          <div class="mini-feed">
+            <div class="feed-row"><span class="cd-dot dot-red"></span><span>JEE Main 2027 Form</span></div>
+            <div class="feed-row glow"><span class="cd-dot dot-cyan"></span><span>CBSE 2027 Date Sheet</span></div>
+            <div class="feed-row"><span class="cd-dot dot-green"></span><span>SSC & UPSC Results</span></div>
+          </div>
+        </div>
+        <div class="b-foot">
+          <span>Step-by-Step Guides</span>
+          <span class="b-cta">View Live</span>
+        </div>
       </a>
-      <a href="/bundle.html" class="q-card">
-        <h3>Chapter-Wise PDF Builder</h3>
-        <p>Select topics or merge multiple years into one clean, printable revision booklet.</p>
+
+      <!-- Card 3: Cutoff & Rank Reality -->
+      <a href="/cutoff.html" class="bento-card">
+        <div class="b-head">
+          <span class="b-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+          </span>
+          <div class="b-title">Cutoff & Rank<br/>Reality</div>
+        </div>
+        <div class="b-visual">
+          <svg viewBox="0 0 210 92" width="100%" aria-hidden="true">
+            <defs>
+              <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#6366f1" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <line x1="12" y1="78" x2="198" y2="78" stroke="#1e293b" stroke-width="1"/>
+            <path d="M 14 78 Q 52 74, 78 30 T 142 52 T 196 78 Z" fill="url(#curveFill)"/>
+            <path d="M 14 78 Q 52 74, 78 30 T 142 52 T 196 78" fill="none" stroke="#22d3ee" stroke-width="2.5"/>
+            <circle cx="96" cy="26" r="5" fill="#22d3ee"/>
+            <circle cx="96" cy="26" r="10" fill="#22d3ee" fill-opacity="0.22"/>
+            <text x="110" y="24" font-family="Inter, sans-serif" font-size="10" fill="#e2e8f0" font-weight="600">Safe Zone</text>
+          </svg>
+        </div>
+        <div class="b-foot">
+          <span>Normalization + 3-Yr Trend</span>
+          <span class="b-cta">Check</span>
+        </div>
       </a>
-      <a href="/upload.html" class="q-card">
-        <h3>Browse & Share Papers</h3>
-        <p>Instant access to verified community papers or upload missing university exams.</p>
+
+      <!-- Card 4: Admit Card Code Decoder -->
+      <a href="/code.html" class="bento-card">
+        <div class="b-head">
+          <span class="b-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 9h3M15 13h3M7 16h10"/></svg>
+          </span>
+          <div class="b-title">Admit Card<br/>Code Decoder</div>
+        </div>
+        <div class="b-visual">
+          <div class="scan-box">
+            <div class="scan-line"></div>
+            <div style="font-size:11.5px; color:#94a3b8; line-height:1.6;">
+              <div style="color:#f8fafc; font-weight:700;">CODE: 042</div>
+              <div>CBSE XII</div>
+              <div style="color:#22d3ee; font-weight:600;">Physics</div>
+            </div>
+            <svg width="42" height="42" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="14" height="14" rx="2" stroke="#22d3ee" stroke-width="2"/>
+              <rect x="6" y="6" width="6" height="6" fill="#22d3ee"/>
+              <rect x="24" y="2" width="14" height="14" rx="2" stroke="#22d3ee" stroke-width="2"/>
+              <rect x="28" y="6" width="6" height="6" fill="#22d3ee"/>
+              <rect x="2" y="24" width="14" height="14" rx="2" stroke="#22d3ee" stroke-width="2"/>
+              <rect x="6" y="28" width="6" height="6" fill="#22d3ee"/>
+              <rect x="24" y="24" width="6" height="6" fill="#6366f1"/>
+              <rect x="32" y="32" width="6" height="6" fill="#22d3ee"/>
+            </svg>
+          </div>
+        </div>
+        <div class="b-foot">
+          <span>Code or Photo Scan</span>
+          <span class="b-cta">Decode</span>
+        </div>
       </a>
     </section>
   </main>
 
   <footer class="footer">
-    <span>© 2026 PaperDrop · Built for Students</span>
-    <div class="footer-links">
+    <span>© 2026 PaperDrop · Built for Indian Students</span>
+    <div>
+      <a href="/upload.html">Library & Upload</a>
       <a href="/legal.html#about">About</a>
-      <a href="/legal.html#privacy">Privacy Policy</a>
-      <a href="/legal.html#terms">Terms</a>
-      <a href="/legal.html#contact">Contact & Removal</a>
+      <a href="/legal.html#privacy">Privacy</a>
+      <a href="/legal.html#contact">Contact</a>
     </div>
   </footer>
 
   <script>
-    // Dark / Light Mode persistence
-    const htmlEl = document.documentElement;
-    const themeBtn = document.getElementById('themeToggle');
-    const savedTheme = localStorage.getItem('pd_theme') || 'dark';
-    htmlEl.setAttribute('data-theme', savedTheme);
-    themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+    // Ensure Obsidian Dark flagship default
+    localStorage.setItem('pd_theme', 'dark');
 
-    themeBtn.addEventListener('click', () => {
-      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      htmlEl.setAttribute('data-theme', next);
-      localStorage.setItem('pd_theme', next);
-      themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
+    // Keyboard shortcut Ctrl+K focuses search bar
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        document.getElementById('queryInput').focus();
+      }
     });
 
-    // Real Official 2027 Exam Countdown (Live ticking Days + Hours)
-    const OFFICIAL_EXAMS = [
-      { name: 'JEE Main 2027 (S1)', date: '2027-01-22T09:00:00+05:30', href: '/mock.html' },
-      { name: 'CBSE Boards 2027', date: '2027-02-16T10:30:00+05:30', href: '/trends.html?q=CBSE+Class+12+Physics' },
-      { name: 'NEET UG 2027*', date: '2027-05-02T14:00:00+05:30', href: '/mock.html' },
-      { name: 'UPSC Prelims 2027', date: '2027-05-23T09:30:00+05:30', href: '/paper.html?q=UPSC+Prelims+2024+GS+Paper+1' }
+    // Live Official 2027 Countdowns (auto-synced with /api/live-updates when available)
+    const DEFAULT_EXAMS = [
+      { name: 'JEE Main 2027', dateISO: '2027-01-22T09:00:00+05:30', dot: 'dot-red', href: '/mock.html' },
+      { name: 'CBSE Boards', dateISO: '2027-02-16T10:30:00+05:30', dot: 'dot-green', href: '/trends.html?q=CBSE+Class+12+Physics' },
+      { name: 'NEET UG', dateISO: '2027-05-02T14:00:00+05:30', dot: 'dot-cyan', href: '/mock.html' },
+      { name: 'UPSC Prelims', dateISO: '2027-05-23T09:30:00+05:30', dot: 'dot-violet', href: '/updates.html' }
     ];
 
-    function renderCountdowns() {
-      const strip = document.getElementById('countdownStrip');
-      strip.textContent = '';
+    function renderCountdowns(list) {
+      const row = document.getElementById('countdownRow');
+      row.textContent = '';
+      const dots = ['dot-red', 'dot-green', 'dot-cyan', 'dot-violet'];
       const now = Date.now();
 
-      OFFICIAL_EXAMS.forEach((ex) => {
-        const diffMs = new Date(ex.date).getTime() - now;
-        if (diffMs <= 0) return;
-        const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-        const hrs = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
-
+      list.slice(0, 4).forEach((ex, i) => {
+        const diff = new Date(ex.dateISO).getTime() - now;
+        if (diff <= 0) return;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
         const a = document.createElement('a');
         a.className = 'cd-pill';
-        a.href = ex.href;
+        a.href = ex.href || '/updates.html';
 
-        const nameSpan = document.createElement('span');
-        nameSpan.textContent = ex.name;
+        const dot = document.createElement('span');
+        dot.className = `cd-dot ${ex.dot || dots[i % dots.length]}`;
 
-        const timeSpan = document.createElement('span');
-        timeSpan.className = 'cd-days';
-        timeSpan.textContent = `${days}d ${hrs}h left`;
+        const nm = document.createElement('span');
+        nm.textContent = ex.name;
 
-        a.appendChild(nameSpan);
-        a.appendChild(timeSpan);
-        strip.appendChild(a);
+        const sep = document.createElement('span');
+        sep.className = 'cd-days';
+        sep.textContent = `· ${days}d left`;
+
+        a.appendChild(dot);
+        a.appendChild(nm);
+        a.appendChild(sep);
+        row.appendChild(a);
       });
     }
-    renderCountdowns();
-    setInterval(renderCountdowns, 60000);
+
+    renderCountdowns(DEFAULT_EXAMS);
+    fetch('/api/live-updates')
+      .then((r) => r.json())
+      .then((d) => { if (Array.isArray(d.upcomingExams) && d.upcomingExams.length > 0) renderCountdowns(d.upcomingExams); })
+      .catch(() => {});
 
     // Mode Switching
     let activeMode = 'pdf';
     const input = document.getElementById('queryInput');
     const goBtn = document.getElementById('goBtn');
-    const chipsBox = document.getElementById('chipsBox');
-
-    const MODE_CONFIG = {
-      pdf: {
-        placeholder: 'e.g. SSC GD 2025 paper, CBSE Class 12 Physics 2023...',
-        btnText: 'Get PDF',
-        chips: ['SSC GD 2025 Paper', 'CBSE Class 12 Physics 2023', 'JEE Advanced 2024 Paper 1', 'NEET UG 2024 Paper', 'UPSC Prelims 2024 GS 1']
-      },
-      code: {
-        placeholder: 'Enter Paper Code (e.g. CBSE 042, AKTU BCS-301, IGNOU BEVAE-181)...',
-        btnText: 'Decode Code',
-        chips: ['CBSE 042', 'CBSE 041', 'AKTU BCS-301', 'IGNOU BEVAE-181', 'DU Core Physics']
-      },
-      trends: {
-        placeholder: 'Enter Exam & Subject (e.g. CBSE 12 Physics, SSC CGL Maths)...',
-        btnText: 'See Repeats',
-        chips: ['CBSE Class 12 Physics', 'SSC GD Reasoning', 'NEET Biology', 'JEE Main Physics', 'UPSC Polity']
-      }
+    const placeholders = {
+      pdf: 'SSC GD 2025 paper',
+      code: 'Enter Paper Code (e.g. CBSE 042, AKTU BCS-301)...',
+      trends: 'Enter Exam & Subject (e.g. CBSE Class 12 Physics)...'
     };
-
-    function renderChips() {
-      chipsBox.textContent = '';
-      MODE_CONFIG[activeMode].chips.forEach((label) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'chip';
-        b.textContent = label;
-        b.addEventListener('click', () => {
-          input.value = label;
-          input.focus();
-        });
-        chipsBox.appendChild(b);
-      });
-    }
+    const btnLabels = { pdf: 'Get PDF', code: 'Decode', trends: 'See Trends' };
 
     document.querySelectorAll('.mode-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
         document.querySelectorAll('.mode-tab').forEach((t) => t.classList.remove('active'));
         tab.classList.add('active');
         activeMode = tab.dataset.mode;
-        input.placeholder = MODE_CONFIG[activeMode].placeholder;
-        goBtn.textContent = MODE_CONFIG[activeMode].btnText;
-        renderChips();
+        input.placeholder = placeholders[activeMode];
+        goBtn.textContent = btnLabels[activeMode];
       });
     });
-    renderChips();
 
     // Voice Search
     const micBtn = document.getElementById('micBtn');
@@ -554,5 +776,3 @@
   </script>
 </body>
 </html>
-
-
