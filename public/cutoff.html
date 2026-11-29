@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperDrop — Real Cutoff, Normalization & Rank Reality Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --bg-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --blue: #2563eb;
+      --green: #059669;
+      --amber: #d97706;
+      --red: #dc2626;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #131c31;
+      --bg-soft: #111827;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    .navbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 15px clamp(18px, 5vw, 56px); background: var(--card); border-bottom: 1px solid var(--border);
+    }
+    .brand { text-decoration: none; color: var(--text); font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 14.5px; font-weight: 500; }
+    .nav-links a.active { color: var(--text); font-weight: 700; }
+    .theme-btn { width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text); cursor: pointer; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 38px 20px 80px; }
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(26px, 4vw, 38px); margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 15.5px; margin-bottom: 26px; }
+
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 26px; margin-bottom: 22px; }
+    .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    input, select {
+      width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text); font-size: 14.5px; font-family: inherit;
+    }
+    .go-btn {
+      width: 100%; padding: 14px; border-radius: 12px; border: none; background: var(--blue);
+      color: #fff; font-size: 15.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .go-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .verdict-pill {
+      display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; margin-bottom: 10px;
+    }
+    .v-safe { background: rgba(5, 150, 105, 0.16); color: var(--green); }
+    .v-border { background: rgba(217, 119, 6, 0.16); color: var(--amber); }
+    .v-risk { background: rgba(220, 38, 38, 0.16); color: var(--red); }
+
+    .kpi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+    .kpi { padding: 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-soft); }
+    .kpi strong { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+    .kpi span { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; }
+
+    table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 14px; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-size: 12.5px; text-transform: uppercase; }
+
+    .steps { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .steps li { padding: 11px 14px; border-radius: 10px; border-left: 3px solid var(--blue); background: var(--bg-soft); font-size: 14px; }
+
+    @media (max-width: 780px) { .form-grid, .kpi-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="/" class="brand">PaperDrop</a>
+    <nav class="nav-links">
+      <a href="/">Search</a>
+      <a href="/updates.html">Live Alerts</a>
+      <a href="/mock.html">CBT Mock</a>
+      <a href="/cutoff.html" class="active">Cutoff Reality</a>
+      <button type="button" id="themeToggle" class="theme-btn">🌙</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Real Cutoff, Normalization & Rank Reality Check</h1>
+    <p class="sub">Raw marks, shift difficulty, category aur state quota ke hisaab se last 3 years ke real cutoffs par honest verdict pao.</p>
+
+    <section class="panel">
+      <form id="cutoffForm">
+        <div class="form-grid">
+          <div>
+            <label for="examInput">Exam Name</label>
+            <input id="examInput" type="text" placeholder="e.g. SSC GD, SSC CGL, JEE Main, NEET UG" required />
+          </div>
+          <div>
+            <label for="rawMarks">Your Raw Marks</label>
+            <input id="rawMarks" type="number" step="0.25" placeholder="e.g. 132" required />
+          </div>
+          <div>
+            <label for="maxMarks">Total / Max Marks</label>
+            <input id="maxMarks" type="number" placeholder="e.g. 160 or 200 or 300" required />
+          </div>
+          <div>
+            <label for="category">Category</label>
+            <select id="category">
+              <option>General (UR)</option>
+              <option>EWS</option>
+              <option>OBC-NCL</option>
+              <option>SC</option>
+              <option>ST</option>
+              <option>Female / Ex-Serviceman</option>
+            </select>
+          </div>
+          <div>
+            <label for="state">State / Quota</label>
+            <input id="state" type="text" value="All India" placeholder="e.g. Jammu & Kashmir, UP, Bihar, All India" />
+          </div>
+          <div>
+            <label for="shift">Shift Difficulty (Normalization)</label>
+            <select id="shift">
+              <option>Moderate Shift</option>
+              <option>Tough Shift (Hard Paper)</option>
+              <option>Easy Shift</option>
+            </select>
+          </div>
+        </div>
+        <button id="checkBtn" class="go-btn" type="submit">Analyze Real Cutoff & Normalization Chances</button>
+      </form>
+      <p id="statusMsg" style="margin-top: 12px; font-size: 14px; color: var(--muted); text-align: center;"></p>
+    </section>
+
+    <section id="resultPanel" class="panel" style="display: none;"></section>
+  </main>
+
+  <script>
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('pd_theme', t);
+      document.getElementById('themeToggle').textContent = t === 'dark' ? '☀️' : '🌙';
+    }
+    applyTheme(localStorage.getItem('pd_theme') || 'light');
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    function renderResult(d) {
+      const panel = document.getElementById('resultPanel');
+      panel.textContent = '';
+      panel.style.display = 'block';
+
+      const pill = document.createElement('span');
+      const lvl = (d.verdictLevel || '').toUpperCase();
+      pill.className = `verdict-pill ${lvl === 'SAFE' ? 'v-safe' : lvl === 'BORDERLINE' ? 'v-border' : 'v-risk'}`;
+      pill.textContent = d.verdictTitle || lvl;
+      panel.appendChild(pill);
+
+      const h2 = document.createElement('h2');
+      h2.style.fontFamily = "'Space Grotesk', sans-serif";
+      h2.style.fontSize = '24px';
+      h2.textContent = `${d.examTitle} — Ground Reality Report`;
+      panel.appendChild(h2);
+
+      const kpiRow = document.createElement('div');
+      kpiRow.className = 'kpi-row';
+      [
+        ['Estimated Normalized Score', d.normalizedRange || '--'],
+        ['Expected Rank / Percentile', d.expectedPercentileOrRank || '--']
+      ].forEach(([lbl, val]) => {
+        const k = document.createElement('div');
+        k.className = 'kpi';
+        const st = document.createElement('strong');
+        st.textContent = lbl;
+        const sp = document.createElement('span');
+        sp.textContent = val;
+        k.appendChild(st);
+        k.appendChild(sp);
+        kpiRow.appendChild(k);
+      });
+      panel.appendChild(kpiRow);
+
+      const note = document.createElement('p');
+      note.style.color = 'var(--muted)';
+      note.style.fontSize = '14.5px';
+      note.style.marginBottom = '16px';
+      note.textContent = d.normalizationNote || '';
+      panel.appendChild(note);
+
+      const th = document.createElement('h3');
+      th.style.fontFamily = "'Space Grotesk', sans-serif";
+      th.style.fontSize = '17px';
+      th.textContent = 'Last 3 Years Official Cutoff Trend';
+      panel.appendChild(th);
+
+      const table = document.createElement('table');
+      const thead = document.createElement('thead');
+      const hr = document.createElement('tr');
+      ['Year', 'Cutoff Range', 'Context'].forEach((t) => {
+        const c = document.createElement('th');
+        c.textContent = t;
+        hr.appendChild(c);
+      });
+      thead.appendChild(hr);
+      table.appendChild(thead);
+
+      const tbody = document.createElement('tbody');
+      (d.pastCutoffs || []).forEach((row) => {
+        const tr = document.createElement('tr');
+        [row.year, row.cutoff, row.remark].forEach((v) => {
+          const td = document.createElement('td');
+          td.textContent = String(v || '');
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      panel.appendChild(table);
+
+      const sh = document.createElement('h3');
+      sh.style.fontFamily = "'Space Grotesk', sans-serif";
+      sh.style.fontSize = '17px';
+      sh.style.marginBottom = '10px';
+      sh.textContent = 'Recommended Next Steps';
+      panel.appendChild(sh);
+
+      const ul = document.createElement('ul');
+      ul.className = 'steps';
+      (d.nextActionSteps || []).forEach((s) => {
+        const li = document.createElement('li');
+        li.textContent = s;
+        ul.appendChild(li);
+      });
+      panel.appendChild(ul);
+    }
+
+    document.getElementById('cutoffForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('checkBtn');
+      const msg = document.getElementById('statusMsg');
+      btn.disabled = true;
+      msg.textContent = 'Checking last 3 years official cutoffs & calculating shift normalization...';
+
+      try {
+        const resp = await fetch('/api/cutoff-predict', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            exam: document.getElementById('examInput').value.trim(),
+            rawMarks: Number(document.getElementById('rawMarks').value),
+            maxMarks: Number(document.getElementById('maxMarks').value),
+            category: document.getElementById('category').value,
+            state: document.getElementById('state').value.trim(),
+            shift: document.getElementById('shift').value
+          })
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || 'Prediction failed');
+        msg.textContent = '';
+        renderResult(data);
+      } catch (err) {
+        msg.textContent = `Error: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

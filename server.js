@@ -573,9 +573,12 @@ require('./studyRoutes')(app, { CACHE_DIR, slugify, aiLimiter, ensurePdfUnderLim
 
 require('./updatesRoutes')(app, { CACHE_DIR, aiLimiter });
 
+require('./cutoffRoutes')(app, { aiLimiter });
+
 app.listen(PORT, () => {
   console.log(`PaperDrop Hardened Server running at: http://localhost:${PORT}`);
 });
+
 
 
 
