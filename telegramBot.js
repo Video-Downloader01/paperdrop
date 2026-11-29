@@ -4,9 +4,21 @@ const fs = require('fs');
 module.exports = function registerTelegramBot(app, deps) {
   const { CACHE_DIR } = deps;
 
+  // Remembers if a student tapped "Decode Paper Code" button
+  const userMode = new Map();
+
   function getBaseUrl() {
     return (process.env.ALLOWED_ORIGIN || 'https://paperdrop-vkng.onrender.com').replace(/\/+$/, '');
   }
+
+  const MAIN_KEYBOARD = {
+    keyboard: [
+      [{ text: '📄 Get Exam PDF' }, { text: '🔍 Decode Paper Code' }],
+      [{ text: '📝 Live CBT Mock Test' }, { text: '🔥 Most Repeated Topics' }]
+    ],
+    resize_keyboard: true,
+    is_persistent: true
+  };
 
   async function tgCall(method, payload) {
     const token = process.env.TELEGRAM_BOT_TOKEN;
@@ -35,9 +47,7 @@ module.exports = function registerTelegramBot(app, deps) {
     });
   }
 
-  // Webhook endpoint called automatically by Telegram when a student messages your bot
   app.post('/api/telegram-webhook', async (req, res) => {
-    // Always respond 200 immediately so Telegram never retries
     res.sendStatus(200);
 
     try {
@@ -50,38 +60,72 @@ module.exports = function registerTelegramBot(app, deps) {
       const port = process.env.PORT || 3000;
       const localApi = `http://127.0.0.1:${port}`;
 
-      // 1. /start or /help
+      // 1. Welcome with easy tap buttons
       if (text === '/start' || text === '/help') {
+        userMode.set(chatId, 'pdf');
         await tgCall('sendMessage', {
           chat_id: chatId,
           text:
-            `Welcome to PaperDrop Bot!\n\n` +
-            `Use these commands:\n` +
-            `• /pyq SSC GD 2025 paper — Direct verified PDF\n` +
-            `• /code CBSE 042 — Decode Admit Card paper code\n` +
-            `• /mock — Attempt Live Bilingual CBT Mock Test\n\n` +
-            `Website: ${base}`
+            `Namaste! PaperDrop Bot me swagat hai.\n\n` +
+            `Koi command yaad rakhne ki zarurat nahi — bas niche diye buttons dabao, ya seedha exam ka naam likh kar bhej do (jaise "SSC GD 2025 paper").`,
+          reply_markup: MAIN_KEYBOARD
         });
         return;
       }
 
-      // 2. /mock
-      if (text.toLowerCase().startsWith('/mock')) {
+      // 2. Button: Get Exam PDF
+      if (text === '📄 Get Exam PDF') {
+        userMode.set(chatId, 'pdf');
         await tgCall('sendMessage', {
           chat_id: chatId,
-          text: `Start a Live Bilingual CBT Mock Test (SSC, JEE, NEET, RRB) with real exam timer & solutions:\n${base}/mock.html`
+          text: `Kis exam ka paper chahiye?\nBas seedha naam likh kar bhej do:\n\nExamples:\n• SSC GD 2025 paper\n• CBSE Class 12 Physics 2023\n• JEE Advanced 2024 Paper 1`,
+          reply_markup: MAIN_KEYBOARD
         });
         return;
       }
 
-      // 3. /code <paper code>
-      if (text.toLowerCase().startsWith('/code')) {
+      // 3. Button: Decode Paper Code
+      if (text === '🔍 Decode Paper Code') {
+        userMode.set(chatId, 'code');
+        await tgCall('sendMessage', {
+          chat_id: chatId,
+          text: `Apne Admit Card ka Paper Code bhejo (Board/University ke naam ke saath):\n\nExamples:\n• CBSE 042\n• AKTU BCS-301\n• IGNOU BEVAE-181`,
+          reply_markup: MAIN_KEYBOARD
+        });
+        return;
+      }
+
+      // 4. Button: Live CBT Mock Test
+      if (text === '📝 Live CBT Mock Test' || text.toLowerCase().startsWith('/mock')) {
+        await tgCall('sendMessage', {
+          chat_id: chatId,
+          text: `Real NTA / TCS iON pattern Bilingual (English + Hindi) Live CBT Mock Test yahan se start karo:`,
+          reply_markup: {
+            inline_keyboard: [[{ text: '🚀 Open Live CBT Mock Test', url: `${base}/mock.html` }]]
+          }
+        });
+        return;
+      }
+
+      // 5. Button: Most Repeated Topics
+      if (text === '🔥 Most Repeated Topics') {
+        await tgCall('sendMessage', {
+          chat_id: chatId,
+          text: `Dekho pichle saalon me kaunse questions aur chapters sabse zyada repeat hue hain:`,
+          reply_markup: {
+            inline_keyboard: [[{ text: '🔥 Open Repeat Question Radar', url: `${base}/trends.html` }]]
+          }
+        });
+        return;
+      }
+
+      // 6. Decode Code Mode (if user tapped button OR used /code)
+      if (text.toLowerCase().startsWith('/code') || userMode.get(chatId) === 'code') {
         const code = text.replace(/^\/code\s*/i, '').trim();
-        if (!code) {
-          await tgCall('sendMessage', { chat_id: chatId, text: 'Example: /code CBSE 042 ya /code AKTU BCS-301' });
-          return;
-        }
-        await tgCall('sendMessage', { chat_id: chatId, text: `Decoding "${code}"...` });
+        userMode.set(chatId, 'pdf'); // reset to default after decode
+        if (!code) return;
+
+        await tgCall('sendMessage', { chat_id: chatId, text: `Paper code "${code}" decode ho raha hai...` });
 
         const resp = await fetch(`${localApi}/api/decode-code`, {
           method: 'POST',
@@ -90,40 +134,51 @@ module.exports = function registerTelegramBot(app, deps) {
         });
         const data = await resp.json();
         if (!resp.ok) {
-          await tgCall('sendMessage', { chat_id: chatId, text: `Error: ${data.error || 'Could not decode code.'}` });
+          await tgCall('sendMessage', { chat_id: chatId, text: `Error: ${data.error || 'Code decode nahi hua.'}` });
           return;
         }
 
         const first = (data.detectedSubjects || [])[0];
-        const reply = first
-          ? `Board/Uni: ${data.boardOrUniversity}\nCode: ${first.code}\nSubject: ${first.subject}\n\nGet PDF: ${base}/paper.html?q=${encodeURIComponent(first.searchBase + ' 2024 question paper')}\nMost Repeated: ${base}/trends.html?q=${encodeURIComponent(first.searchBase)}`
-          : `Could not detect subject. Try: ${base}/code.html`;
+        if (!first) {
+          await tgCall('sendMessage', { chat_id: chatId, text: `Code samajh nahi aaya. Board + Code likh kar dubara try karo.` });
+          return;
+        }
 
-        await tgCall('sendMessage', { chat_id: chatId, text: reply });
+        await tgCall('sendMessage', {
+          chat_id: chatId,
+          text: `✅ Decoded!\n\nBoard/Uni: ${data.boardOrUniversity}\nCode: ${first.code}\nSubject: ${first.subject}\n\nNiche button dabakar direct PDF ya Most Repeated questions kholo:`,
+          reply_markup: {
+            inline_keyboard: [
+              [{ text: `📄 Download ${first.subject} PDF`, url: `${base}/paper.html?q=${encodeURIComponent(first.searchBase + ' 2024 question paper')}` }],
+              [{ text: `🔥 ${first.subject} Repeated Questions`, url: `${base}/trends.html?q=${encodeURIComponent(first.searchBase)}` }]
+            ]
+          }
+        });
         return;
       }
 
-      // 4. /pyq <exam query> (or direct plain exam message)
+      // 7. Default Mode: Direct Exam Paper PDF Search (NO /pyq command needed!)
       const query = text.replace(/^\/pyq\s*/i, '').trim();
       if (query.length < 3) return;
 
-      await tgCall('sendMessage', { chat_id: chatId, text: `Fetching verified PDF for "${query}"... (5–10 sec)` });
+      await tgCall('sendMessage', { chat_id: chatId, text: `🔍 "${query}" ka verified PDF dhoondh rahe hain (5–10 sec)...` });
 
       const resp = await fetch(`${localApi}/api/fetch-paper?q=${encodeURIComponent(query)}`);
       const data = await resp.json();
       if (!resp.ok) {
         await tgCall('sendMessage', {
           chat_id: chatId,
-          text: `${data.error || 'PDF nahi mila.'}\nTry on website: ${base}`
+          text: `${data.error || 'PDF nahi mila.'}\nWebsite par try karo: ${base}`,
+          reply_markup: MAIN_KEYBOARD
         });
         return;
       }
 
       const filePath = path.join(CACHE_DIR, `${data.slug}.pdf`);
       const caption =
-        `${data.title}\n` +
-        `Clean Practice Mode (No Answers): ${base}/paper.html?q=${encodeURIComponent(query)}\n` +
-        `Live CBT Mock Test: ${base}/mock.html`;
+        `📄 ${data.title}\n\n` +
+        `✨ Spoiler-Free Clean Practice PDF: ${base}/paper.html?q=${encodeURIComponent(query)}\n` +
+        `📝 Attempt Live CBT Mock: ${base}/mock.html`;
 
       await sendPdfToChat(chatId, filePath, `${data.slug}.pdf`, caption);
     } catch (err) {

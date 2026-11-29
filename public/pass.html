@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaperDrop Exam Pass — Unlimited Practice & CBT Mocks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --emerald: #059669;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #131c31;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --emerald: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    .navbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px clamp(18px, 5vw, 56px); background: var(--card); border-bottom: 1px solid var(--border);
+    }
+    .brand { text-decoration: none; color: var(--text); font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 14.5px; font-weight: 500; }
+
+    .container { max-width: 920px; margin: 0 auto; padding: 48px 20px 80px; text-align: center; }
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 4vw, 44px); margin-bottom: 10px; }
+    .sub { color: var(--muted); font-size: 16.5px; max-width: 580px; margin: 0 auto 36px; }
+
+    .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; text-align: left; }
+    .plan {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 18px; padding: 28px;
+      display: flex; flex-direction: column;
+    }
+    .plan.pro { border-color: var(--primary); box-shadow: 0 12px 32px rgba(37, 99, 235, 0.14); }
+    .tag {
+      display: inline-block; width: fit-content; font-size: 12px; font-weight: 700; padding: 4px 10px;
+      border-radius: 999px; background: rgba(37, 99, 235, 0.12); color: var(--primary); margin-bottom: 12px;
+    }
+    .price { font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; margin: 6px 0 16px; }
+    .price span { font-size: 15px; font-weight: 500; color: var(--muted); }
+    ul { list-style: none; margin-bottom: 24px; flex: 1; }
+    li { font-size: 14.5px; color: var(--muted); margin-bottom: 10px; }
+    .btn {
+      display: block; width: 100%; text-align: center; padding: 14px; border-radius: 12px;
+      font-size: 15.5px; font-weight: 700; text-decoration: none; cursor: pointer; border: none; font-family: inherit;
+    }
+    .btn.primary { background: var(--primary); color: #fff; }
+    .btn.outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+
+    .unlock-box {
+      max-width: 520px; margin: 36px auto 0; background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; text-align: left;
+    }
+    .unlock-row { display: flex; gap: 8px; margin-top: 10px; }
+    .unlock-row input {
+      flex: 1; padding: 11px 14px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 14.5px; font-family: inherit;
+    }
+    .unlock-row button {
+      padding: 11px 18px; border-radius: 9px; border: none; background: var(--emerald);
+      color: #fff; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+
+    @media (max-width: 760px) { .plans { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="/" class="brand">PaperDrop</a>
+    <nav class="nav-links">
+      <a href="/">Search</a>
+      <a href="/mock.html">Mock Test</a>
+      <a href="/bundle.html">Bundle</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Simple, Student-Friendly Pricing</h1>
+    <p class="sub">Original previous year question papers hamesha 100% free rahenge. Unlimited AI Practice & CBT Mocks ke liye Exam Pass upgrade karo.</p>
+
+    <div class="plans">
+      <div class="plan">
+        <span class="tag">FREE FOREVER</span>
+        <h2>Starter Student</h2>
+        <div class="price">₹0 <span>/ forever</span></div>
+        <ul>
+          <li>✓ Unlimited Official PYQ PDF Downloads</li>
+          <li>✓ Admit Card & Paper Code Decoder</li>
+          <li>✓ Telegram Bot Instant PDFs</li>
+          <li>✓ Daily Free CBT Mock & Clean Practice PDFs</li>
+        </ul>
+        <a href="/" class="btn outline">Continue Free</a>
+      </div>
+
+      <div class="plan pro">
+        <span class="tag">MOST POPULAR</span>
+        <h2>PaperDrop Exam Pass</h2>
+        <div class="price">₹49 <span>/ month</span></div>
+        <ul>
+          <li>✓ Unlimited Spoiler-Free Clean Practice PDFs</li>
+          <li>✓ Unlimited Bilingual (EN/HI) CBT Mock Tests</li>
+          <li>✓ Unlimited Chapter-Wise Custom PDF Bundles</li>
+          <li>✓ Detailed Weak-Topic & Repeat Question Radar</li>
+          <li>✓ 100% Ad-Free Distraction-Free Study Mode</li>
+        </ul>
+        <!-- Replace # with your Razorpay Payment Link once activated -->
+        <a id="payBtn" href="/legal.html#contact" class="btn primary">Get Exam Pass — ₹49 via UPI</a>
+      </div>
+    </div>
+
+    <div class="unlock-box">
+      <strong style="font-size: 15px;">Already have an Exam Pass Access Code?</strong>
+      <p style="font-size: 13.5px; color: var(--muted); margin-top: 4px;">Payment ke baad mila code yahan daal kar Ad-Free Pro Mode unlock karo:</p>
+      <div class="unlock-row">
+        <input type="text" id="passCodeInput" placeholder="Enter Pass Code (e.g. PD-PRO-2026)" />
+        <button type="button" id="unlockBtn">Unlock</button>
+      </div>
+      <p id="passMsg" style="font-size: 13.5px; margin-top: 10px;"></p>
+    </div>
+  </main>
+
+  <script>
+    const savedTheme = localStorage.getItem('pd_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
+    document.getElementById('unlockBtn').addEventListener('click', () => {
+      const val = document.getElementById('passCodeInput').value.trim().toUpperCase();
+      const msg = document.getElementById('passMsg');
+      if (val.startsWith('PD-PRO-')) {
+        localStorage.setItem('pd_pro_pass', val);
+        msg.style.color = 'var(--emerald)';
+        msg.textContent = 'Exam Pass Activated! Ad-Free Pro Mode unlocked on this browser.';
+      } else {
+        msg.style.color = '#dc2626';
+        msg.textContent = 'Invalid code. UPI payment ke baad mila valid code enter karo.';
+      }
+    });
+  </script>
+</body>
+</html>
