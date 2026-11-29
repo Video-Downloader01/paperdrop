@@ -50,12 +50,11 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Clean Top Bar */
     .navbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px clamp(18px, 5vw, 56px);
+      padding: 15px clamp(18px, 5vw, 56px);
       border-bottom: 1px solid var(--border);
       background: var(--bg);
     }
@@ -75,7 +74,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
     }
 
     .nav-links a {
@@ -83,7 +82,6 @@
       color: var(--muted);
       font-size: 14.5px;
       font-weight: 500;
-      transition: color 0.15s ease;
     }
 
     .nav-links a:hover, .nav-links a.active {
@@ -94,28 +92,28 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .icon-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg-soft);
       color: var(--text);
       cursor: pointer;
-      font-size: 16px;
+      font-size: 15px;
     }
 
     .pass-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 9px 16px;
+      padding: 8px 14px;
       border-radius: 10px;
       background: var(--primary-soft);
       color: var(--primary);
@@ -124,14 +122,42 @@
       text-decoration: none;
     }
 
-    /* Hero */
+    /* Real Live Exam Countdown Strip */
+    .countdown-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 18px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cd-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      text-decoration: none;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .cd-pill:hover { border-color: var(--primary); }
+    .cd-days { color: var(--primary); font-weight: 700; }
+
     .hero {
       flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 64px 20px 48px;
+      padding: 56px 20px 48px;
       text-align: center;
       max-width: 860px;
       width: 100%;
@@ -151,11 +177,10 @@
       font-size: clamp(15.5px, 2vw, 18.5px);
       color: var(--muted);
       max-width: 560px;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
       line-height: 1.55;
     }
 
-    /* 3 Simple Mode Tabs (Zero Confusion) */
     .mode-tabs {
       display: inline-flex;
       gap: 6px;
@@ -178,7 +203,6 @@
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .mode-tab.active {
@@ -187,7 +211,6 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
-    /* Command Search Box */
     .search-form {
       width: 100%;
       max-width: 680px;
@@ -199,12 +222,9 @@
       border-radius: 18px;
       padding: 8px 8px 8px 18px;
       box-shadow: var(--shadow);
-      transition: border-color 0.2s ease;
     }
 
-    .search-form:focus-within {
-      border-color: var(--primary);
-    }
+    .search-form:focus-within { border-color: var(--primary); }
 
     .search-input {
       flex: 1;
@@ -216,8 +236,6 @@
       font-family: inherit;
       min-width: 0;
     }
-
-    .search-input::placeholder { color: var(--muted); opacity: 0.75; }
 
     .mic-btn {
       width: 40px;
@@ -233,11 +251,7 @@
       flex-shrink: 0;
     }
 
-    .mic-btn.listening {
-      border-color: #ef4444;
-      color: #ef4444;
-      background: rgba(239, 68, 68, 0.1);
-    }
+    .mic-btn.listening { border-color: #ef4444; color: #ef4444; }
 
     .go-btn {
       background: var(--primary);
@@ -254,7 +268,6 @@
 
     .go-btn:hover { background: var(--primary-hover); }
 
-    /* Quick Chips */
     .chips {
       display: flex;
       flex-wrap: wrap;
@@ -274,19 +287,14 @@
       font-weight: 500;
       font-family: inherit;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .chip:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
 
-    /* Clean 3-Card Action Strip */
     .quick-strip {
       width: 100%;
       max-width: 860px;
-      margin-top: 56px;
+      margin-top: 48px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
@@ -303,28 +311,13 @@
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
-    .q-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-    }
+    .q-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .q-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 16.5px; font-weight: 700; margin-bottom: 6px; }
+    .q-card p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
 
-    .q-card h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 16.5px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .q-card p {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    /* Clean Footer */
     .footer {
       border-top: 1px solid var(--border);
-      padding: 22px clamp(18px, 5vw, 56px);
+      padding: 20px clamp(18px, 5vw, 56px);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -334,22 +327,13 @@
       color: var(--muted);
     }
 
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .footer-links a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
     .footer-links a:hover { color: var(--text); }
 
     @media (max-width: 760px) {
       .nav-links { display: none; }
-      .quick-strip { grid-template-columns: 1fr; margin-top: 36px; }
+      .quick-strip { grid-template-columns: 1fr; margin-top: 32px; }
       .go-btn { padding: 12px 16px; font-size: 14.5px; }
     }
   </style>
@@ -367,40 +351,24 @@
 
     <nav class="nav-links">
       <a href="/" class="active">Search</a>
-      <a href="/mock.html">Mock Test</a><a href="/bundle.html">Chapter Bundle</a>
-      <a href="/upload.html">Library & Upload</a>
+      <a href="/mock.html">CBT Mock Test</a>
+      <a href="/bundle.html">Chapter Bundle</a>
+      <a href="/upload.html">Library</a>
     </nav>
 
     <div class="nav-right">
       <button type="button" id="themeToggle" class="icon-btn" title="Switch Dark / Light Mode" aria-label="Toggle theme">🌙</button>
-      <a href="https://t.me/APNA_BOT_USERNAME" target="_blank" rel="noopener noreferrer" class="pass-btn">Telegram Bot</a><a href="/pass.html" class="pass-btn">Exam Pass 49</a>
+      <a href="https://t.me/PaperDropPYQBot" target="_blank" rel="noopener noreferrer" class="pass-btn">Telegram Bot</a>
+      <a href="/pass.html" class="pass-btn">Exam Pass ₹49</a>
     </div>
   </header>
 
-    <div id="countdownStrip" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:10px 18px;background:var(--bg-soft);border-bottom:1px solid var(--border);font-size:13px;font-weight:600;color:var(--muted);"></div>
-  <script>
-    (function(){
-      const exams = [
-        { name: 'JEE Main 2027', date: '2027-01-22', href: '/mock.html' },
-        { name: 'CBSE Boards 2027', date: '2027-02-15', href: '/trends.html?q=CBSE+Class+12+Physics' },
-        { name: 'NEET UG 2027', date: '2027-05-02', href: '/mock.html' },
-        { name: 'SSC CGL 2027', date: '2027-06-15', href: '/mock.html' }
-      ];
-      const strip = document.getElementById('countdownStrip');
-      const now = new Date();
-      exams.forEach((ex) => {
-        const days = Math.max(0, Math.ceil((new Date(ex.date) - now) / (1000 * 60 * 60 * 24)));
-        const a = document.createElement('a');
-        a.href = ex.href;
-        a.style.cssText = 'text-decoration:none;color:var(--text);padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--card);';
-        a.textContent = ex.name + ': ' + days + 'd left';
-        strip.appendChild(a);
-      });
-    })();
-  </script>
+  <!-- Official 2027 Live Exam Countdown Strip -->
+  <div id="countdownStrip" class="countdown-strip" aria-label="Upcoming Official Exam Countdowns"></div>
+
   <main class="hero">
     <h1>Any Exam Paper. One Click.</h1>
-    <p class="sub">Direct previous year PDFs, admit card code lookup, repeated question insights, and instant practice — built for Indian students.</p>
+    <p class="sub">Direct previous year PDFs, admit card code decoder, repeated question insights, and live bilingual CBT mock tests.</p>
 
     <div class="mode-tabs" role="tablist">
       <button type="button" class="mode-tab active" data-mode="pdf">Find Paper PDF</button>
@@ -413,7 +381,7 @@
         type="text"
         id="queryInput"
         class="search-input"
-        placeholder="e.g. SSC GD 2025 paper, CBSE Class 12 Physics 2024..."
+        placeholder="e.g. SSC GD 2025 paper, CBSE Class 12 Physics 2023..."
         autocomplete="off"
         required
       />
@@ -430,6 +398,10 @@
     <div class="chips" id="chipsBox"></div>
 
     <section class="quick-strip">
+      <a href="/mock.html" class="q-card">
+        <h3>Live CBT Mock Center</h3>
+        <p>Official SSC, JEE, NEET & RRB patterns with English/Hindi toggle and instant scorecards.</p>
+      </a>
       <a href="/bundle.html" class="q-card">
         <h3>Chapter-Wise PDF Builder</h3>
         <p>Select topics or merge multiple years into one clean, printable revision booklet.</p>
@@ -437,10 +409,6 @@
       <a href="/upload.html" class="q-card">
         <h3>Browse & Share Papers</h3>
         <p>Instant access to verified community papers or upload missing university exams.</p>
-      </a>
-      <a href="/paper.html?q=SSC+GD+2025+paper" class="q-card">
-        <h3>Spoiler-Free Practice Mode</h3>
-        <p>Convert messy response sheets into clean question papers with answers on the last page.</p>
       </a>
     </section>
   </main>
@@ -470,7 +438,45 @@
       themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
     });
 
-    // Mode Switching (Zero Clutter)
+    // Real Official 2027 Exam Countdown (Live ticking Days + Hours)
+    const OFFICIAL_EXAMS = [
+      { name: 'JEE Main 2027 (S1)', date: '2027-01-22T09:00:00+05:30', href: '/mock.html' },
+      { name: 'CBSE Boards 2027', date: '2027-02-16T10:30:00+05:30', href: '/trends.html?q=CBSE+Class+12+Physics' },
+      { name: 'NEET UG 2027*', date: '2027-05-02T14:00:00+05:30', href: '/mock.html' },
+      { name: 'UPSC Prelims 2027', date: '2027-05-23T09:30:00+05:30', href: '/paper.html?q=UPSC+Prelims+2024+GS+Paper+1' }
+    ];
+
+    function renderCountdowns() {
+      const strip = document.getElementById('countdownStrip');
+      strip.textContent = '';
+      const now = Date.now();
+
+      OFFICIAL_EXAMS.forEach((ex) => {
+        const diffMs = new Date(ex.date).getTime() - now;
+        if (diffMs <= 0) return;
+        const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+        const hrs = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+
+        const a = document.createElement('a');
+        a.className = 'cd-pill';
+        a.href = ex.href;
+
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent = ex.name;
+
+        const timeSpan = document.createElement('span');
+        timeSpan.className = 'cd-days';
+        timeSpan.textContent = `${days}d ${hrs}h left`;
+
+        a.appendChild(nameSpan);
+        a.appendChild(timeSpan);
+        strip.appendChild(a);
+      });
+    }
+    renderCountdowns();
+    setInterval(renderCountdowns, 60000);
+
+    // Mode Switching
     let activeMode = 'pdf';
     const input = document.getElementById('queryInput');
     const goBtn = document.getElementById('goBtn');
@@ -478,7 +484,7 @@
 
     const MODE_CONFIG = {
       pdf: {
-        placeholder: 'e.g. SSC GD 2025 paper, CBSE Class 12 Physics 2024...',
+        placeholder: 'e.g. SSC GD 2025 paper, CBSE Class 12 Physics 2023...',
         btnText: 'Get PDF',
         chips: ['SSC GD 2025 Paper', 'CBSE Class 12 Physics 2023', 'JEE Advanced 2024 Paper 1', 'NEET UG 2024 Paper', 'UPSC Prelims 2024 GS 1']
       },
@@ -519,49 +525,31 @@
         renderChips();
       });
     });
-
     renderChips();
 
-    // Voice Search (Web Speech API - Free)
+    // Voice Search
     const micBtn = document.getElementById('micBtn');
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRec) {
       const rec = new SpeechRec();
       rec.lang = 'en-IN';
       rec.interimResults = false;
-
-      micBtn.addEventListener('click', () => {
-        micBtn.classList.add('listening');
-        rec.start();
-      });
-
-      rec.onresult = (e) => {
-        const spoken = e.results[0][0].transcript;
-        input.value = spoken;
-        micBtn.classList.remove('listening');
-      };
+      micBtn.addEventListener('click', () => { micBtn.classList.add('listening'); rec.start(); });
+      rec.onresult = (e) => { input.value = e.results[0][0].transcript; micBtn.classList.remove('listening'); };
       rec.onerror = () => micBtn.classList.remove('listening');
       rec.onend = () => micBtn.classList.remove('listening');
     } else {
       micBtn.style.display = 'none';
     }
 
-    // Form Submit Routing
     document.getElementById('searchForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const q = input.value.trim();
       if (!q) return;
-      if (activeMode === 'code') {
-        window.location.href = `/code.html?code=${encodeURIComponent(q)}`;
-      } else if (activeMode === 'trends') {
-        window.location.href = `/trends.html?q=${encodeURIComponent(q)}`;
-      } else {
-        window.location.href = `/paper.html?q=${encodeURIComponent(q)}`;
-      }
+      if (activeMode === 'code') window.location.href = `/code.html?code=${encodeURIComponent(q)}`;
+      else if (activeMode === 'trends') window.location.href = `/trends.html?q=${encodeURIComponent(q)}`;
+      else window.location.href = `/paper.html?q=${encodeURIComponent(q)}`;
     });
   </script>
 </body>
 </html>
-
-
-
